@@ -1,0 +1,3766 @@
+{
+  "summary": {
+    "generated_at": "2026-12-15T19:42:19+00:00",
+    "total_threats": 275,
+    "by_source": {
+      "suricata_logs": 237,
+      "vulners": 38
+    },
+    "by_severity": {
+      "Critical": 13,
+      "High": 115,
+      "Low": 4,
+      "Medium": 143
+    },
+    "response_actions": 141,
+    "cvss_threshold": 1.0
+  },
+  "threats": [
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.33 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.33 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.14 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.14 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d5463.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.16 -> d5463.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6063.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.47 -> d6063.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6063.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.22 -> d6063.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.47 -> gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.47 -> gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.40 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.33 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.33 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.41 -> pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.41 -> pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.31 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.31 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d5463.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.16 -> d5463.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.33 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.33 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.11 -> pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.11 -> pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.45 -> fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.45 -> fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.46 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.46 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.29 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.29 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.31 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.31 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.44 -> gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.44 -> gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6517.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.22 -> d6517.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.17 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.17 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.50 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.50 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.32 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.32 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.14 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.14 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6517.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.18 -> d6517.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.34 -> mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.34 -> mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6063.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.36 -> d6063.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6063.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.22 -> d6063.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.39 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.39 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.39 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.39 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.47 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.47 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.13 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d5463.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.14 -> d5463.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d8335.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.50 -> d8335.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.38 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.38 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.49 -> mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.49 -> mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.45 -> gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.45 -> gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6517.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.45 -> d6517.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6517.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.37 -> d6517.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.35 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.35 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.15 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6063.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.30 -> d6063.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.50 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.50 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.32 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.32 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.19 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.19 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.33 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.31 -> pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.31 -> pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.14 -> fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.14 -> fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.20 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.20 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.34 -> zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.34 -> zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d5463.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.47 -> d5463.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.40 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.31 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6063.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.47 -> d6063.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "lfuqyoo20yzew4tk9ahpx800uf8pqs5fi1zv0ltggywh.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.14 -> lfuqyoo20yzew4tk9ahpx800uf8pqs5fi1zv0ltggywh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "lfuqyoo20yzew4tk9ahpx800uf8pqs5fi1zv0ltggywh.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.14 -> lfuqyoo20yzew4tk9ahpx800uf8pqs5fi1zv0ltggywh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.11 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.11 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.32 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.32 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.26 -> mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.26 -> mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.44 -> fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.44 -> fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.36 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.36 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d5463.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.22 -> d5463.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.29 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.12 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.12 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.37 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.37 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.26 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.26 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.41 -> gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.41 -> gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.43 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.43 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.35 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.35 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.12 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.12 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.19 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.19 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.37 -> rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.37 -> rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6517.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.10 -> d6517.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.11 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.11 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.47 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.47 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.12 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.12 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.36 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.17 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.17 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.10 -> mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.10 -> mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.30 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.30 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.12 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.12 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d5463.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.13 -> d5463.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.23 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.23 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.29 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.29 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.40 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.44 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.44 -> jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.24 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.24 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.25 -> rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.25 -> rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.39 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.39 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.48 -> rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.48 -> rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.36 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.36 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.21 -> zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d6517.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.16 -> d6517.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.36 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.36 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d8335.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.44 -> d8335.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.29 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.29 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.15 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.15 -> m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.27 -> zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.25 -> pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.25 -> pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.11 -> mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.11 -> mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.45 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.34 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.34 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.17 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.17 -> ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.12 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.12 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.18 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.18 -> 7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.29 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.29 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.30 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "d2067.data.exfil.ru",
+      "rule": "Suspicious TLD",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.46 -> d2067.data.exfil.ru (TXT)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.31 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.31 -> kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "Long domain name",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "192.168.1.33 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "192.168.1.33 -> e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net (A)"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "domain",
+      "indicator": "beacon.evil-domain.com",
+      "rule": "Frequent queries to rare domain",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "src=192.168.1.42, count=12, unique_src=1"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.23",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.50",
+      "rule": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.27",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.28",
+      "rule": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.41",
+      "rule": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.25",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.42",
+      "rule": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.36",
+      "rule": "ET POLICY Suspicious User-Agent",
+      "severity": "Low",
+      "cvss": null,
+      "evidence": "alert: ET POLICY Suspicious User-Agent"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.28",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: EXPLOIT Remote Windows Win32k elevation attempt"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.42",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: EXPLOIT Remote Windows Win32k elevation attempt"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.46",
+      "rule": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.23",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: EXPLOIT Remote Windows Win32k elevation attempt"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.47",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: EXPLOIT Remote Windows Win32k elevation attempt"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.28",
+      "rule": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.16",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.22",
+      "rule": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.13",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.28",
+      "rule": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.32",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: EXPLOIT Remote Windows Win32k elevation attempt"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.38",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.26",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.19",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.26",
+      "rule": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.13",
+      "rule": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.35",
+      "rule": "ET POLICY Suspicious User-Agent",
+      "severity": "Low",
+      "cvss": null,
+      "evidence": "alert: ET POLICY Suspicious User-Agent"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.22",
+      "rule": "ET POLICY Suspicious User-Agent",
+      "severity": "Low",
+      "cvss": null,
+      "evidence": "alert: ET POLICY Suspicious User-Agent"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.49",
+      "rule": "ET POLICY Suspicious User-Agent",
+      "severity": "Low",
+      "cvss": null,
+      "evidence": "alert: ET POLICY Suspicious User-Agent"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.12",
+      "rule": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
+      "severity": "Medium",
+      "cvss": null,
+      "evidence": "alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.50",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: EXPLOIT Remote Windows Win32k elevation attempt"
+    },
+    {
+      "source": "suricata_logs",
+      "indicator_type": "ip",
+      "indicator": "192.168.1.27",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "evidence": "alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "rule": "CVE-2014-0160",
+      "severity": "High",
+      "cvss": 7.5,
+      "evidence": "OpenSSL Heartbleed: memory disclosure in TLS heartbeat"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "rule": "CVE-2014-0224",
+      "severity": "Medium",
+      "cvss": 6.8,
+      "evidence": "OpenSSL SSL/TLS MITM vulnerability"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "rule": "CVE-2014-3571",
+      "severity": "Medium",
+      "cvss": 5.0,
+      "evidence": "OpenSSL DTLS invalid fragment DoS"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "rule": "CVE-2014-3470",
+      "severity": "Medium",
+      "cvss": 4.3,
+      "evidence": "OpenSSL Anonymous ECDH DoS"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "rule": "CVE-2015-0292",
+      "severity": "High",
+      "cvss": 7.5,
+      "evidence": "OpenSSL Base64 decode vulnerability"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "rule": "CVE-2016-2108",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "evidence": "OpenSSL Memory corruption in ASN.1 encoder"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "rule": "CVE-2016-2179",
+      "severity": "High",
+      "cvss": 7.5,
+      "evidence": "OpenSSL DTLS buffered message DoS"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "rule": "CVE-2015-1789",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "evidence": "OpenSSL out-of-bounds read in X509_cmp_time"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "rule": "CVE-2016-6304",
+      "severity": "High",
+      "cvss": 7.5,
+      "evidence": "OpenSSL OCSP Status Request unbounded memory growth"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "rule": "CVE-2016-6306",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "evidence": "OpenSSL Certificate message OOB reads"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "rule": "CVE-2021-41773",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "evidence": "Apache HTTP Server path traversal and RCE"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "rule": "CVE-2021-42013",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "evidence": "Apache HTTP Server Path Traversal and RCE (incomplete fix)"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "rule": "CVE-2021-44790",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "evidence": "Apache HTTP Server mod_lua buffer overflow"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "rule": "CVE-2022-22719",
+      "severity": "High",
+      "cvss": 7.5,
+      "evidence": "Apache HTTP Server mod_lua Read beyond bounds"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "rule": "CVE-2022-22720",
+      "severity": "High",
+      "cvss": 7.3,
+      "evidence": "Apache HTTP Server HTTP Request Smuggling"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "rule": "CVE-2022-22721",
+      "severity": "High",
+      "cvss": 8.1,
+      "evidence": "Apache HTTP Server core buffer overflow"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "rule": "CVE-2022-23943",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "evidence": "Apache HTTP Server mod_sed out-of-bounds write"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "rule": "CVE-2023-25690",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "evidence": "Apache HTTP Server mod_proxy HTTP Request Smuggling"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "rule": "CVE-2023-27522",
+      "severity": "High",
+      "cvss": 7.5,
+      "evidence": "Apache HTTP Server mod_proxy_http response splitting"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "rule": "CVE-2024-27316",
+      "severity": "High",
+      "cvss": 7.5,
+      "evidence": "Apache HTTP Server HTTP/2 DoS"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "rule": "CVE-2016-6210",
+      "severity": "Medium",
+      "cvss": 5.3,
+      "evidence": "OpenSSH user enumeration via timing"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "rule": "CVE-2016-10708",
+      "severity": "Medium",
+      "cvss": 5.3,
+      "evidence": "OpenSSH remote DoS via invalid packets"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "rule": "CVE-2018-15473",
+      "severity": "Medium",
+      "cvss": 5.3,
+      "evidence": "OpenSSH user enumeration vulnerability"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "rule": "CVE-2019-6109",
+      "severity": "Medium",
+      "cvss": 6.8,
+      "evidence": "OpenSSH scp client command injection"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "rule": "CVE-2019-6111",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "evidence": "OpenSSH scp arbitrary file overwrite"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "rule": "CVE-2020-14145",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "evidence": "OpenSSH host key verification bypass"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "rule": "CVE-2021-41617",
+      "severity": "High",
+      "cvss": 7.0,
+      "evidence": "OpenSSH privilege escalation via AuthorizedKeysCommand"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "rule": "CVE-2023-38408",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "evidence": "OpenSSH remote code execution in PKCS#11"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "rule": "CVE-2023-48795",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "evidence": "OpenSSH Terrapin Attack"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "rule": "CVE-2023-51385",
+      "severity": "Medium",
+      "cvss": 6.5,
+      "evidence": "OpenSSH OS command injection via ProxyCommand"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "rule": "CVE-2014-6271",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "evidence": "Shellshock: arbitrary code execution via env vars"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "rule": "CVE-2014-7169",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "evidence": "Shellshock: incomplete fix for CVE-2014-6271"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "rule": "CVE-2014-6277",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "evidence": "Shellshock: malformed function definition"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "rule": "CVE-2014-6278",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "evidence": "Shellshock: stack overflow in parser"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "rule": "CVE-2014-7186",
+      "severity": "Critical",
+      "cvss": 10.0,
+      "evidence": "Shellshock: out-of-bounds memory access"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "rule": "CVE-2014-7187",
+      "severity": "Critical",
+      "cvss": 10.0,
+      "evidence": "Shellshock: off-by-one in parser"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "rule": "CVE-2016-7543",
+      "severity": "High",
+      "cvss": 7.8,
+      "evidence": "Bash local privilege escalation"
+    },
+    {
+      "source": "vulners",
+      "indicator_type": "software",
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "rule": "CVE-2019-9924",
+      "severity": "High",
+      "cvss": 7.8,
+      "evidence": "Bash restricted shell bypass"
+    }
+  ],
+  "actions": [
+    {
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "lfuqyoo20yzew4tk9ahpx800uf8pqs5fi1zv0ltggywh.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "indicator_type": "domain",
+      "rule": "High-entropy label (DGA)",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Проверить хост-источник на заражение; внести домен в DNS-фильтр"
+    },
+    {
+      "indicator": "beacon.evil-domain.com",
+      "indicator_type": "domain",
+      "rule": "Frequent queries to rare domain",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked(domain)",
+      "recommendation": "Изолировать хост; проверить процессы на C2-активность (beaconing)"
+    },
+    {
+      "indicator": "192.168.1.23",
+      "indicator_type": "ip",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Заблокировать исходящее соединение; запустить антивирусное сканирование"
+    },
+    {
+      "indicator": "192.168.1.27",
+      "indicator_type": "ip",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Заблокировать исходящее соединение; запустить антивирусное сканирование"
+    },
+    {
+      "indicator": "192.168.1.25",
+      "indicator_type": "ip",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Заблокировать исходящее соединение; запустить антивирусное сканирование"
+    },
+    {
+      "indicator": "192.168.1.28",
+      "indicator_type": "ip",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Обновить уязвимое ПО; проверить систему на компрометацию"
+    },
+    {
+      "indicator": "192.168.1.42",
+      "indicator_type": "ip",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Обновить уязвимое ПО; проверить систему на компрометацию"
+    },
+    {
+      "indicator": "192.168.1.23",
+      "indicator_type": "ip",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Обновить уязвимое ПО; проверить систему на компрометацию"
+    },
+    {
+      "indicator": "192.168.1.47",
+      "indicator_type": "ip",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Обновить уязвимое ПО; проверить систему на компрометацию"
+    },
+    {
+      "indicator": "192.168.1.16",
+      "indicator_type": "ip",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Заблокировать исходящее соединение; запустить антивирусное сканирование"
+    },
+    {
+      "indicator": "192.168.1.13",
+      "indicator_type": "ip",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Заблокировать исходящее соединение; запустить антивирусное сканирование"
+    },
+    {
+      "indicator": "192.168.1.32",
+      "indicator_type": "ip",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Обновить уязвимое ПО; проверить систему на компрометацию"
+    },
+    {
+      "indicator": "192.168.1.38",
+      "indicator_type": "ip",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Заблокировать исходящее соединение; запустить антивирусное сканирование"
+    },
+    {
+      "indicator": "192.168.1.26",
+      "indicator_type": "ip",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Заблокировать исходящее соединение; запустить антивирусное сканирование"
+    },
+    {
+      "indicator": "192.168.1.19",
+      "indicator_type": "ip",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Заблокировать исходящее соединение; запустить антивирусное сканирование"
+    },
+    {
+      "indicator": "192.168.1.50",
+      "indicator_type": "ip",
+      "rule": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": "High",
+      "cvss": null,
+      "action": "blocked",
+      "recommendation": "Обновить уязвимое ПО; проверить систему на компрометацию"
+    },
+    {
+      "indicator": "192.168.1.27",
+      "indicator_type": "ip",
+      "rule": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": "High",
+      "cvss": null,
+      "action": "notification",
+      "recommendation": "Заблокировать исходящее соединение; запустить антивирусное сканирование"
+    },
+    {
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "indicator_type": "software",
+      "rule": "CVE-2014-0160",
+      "severity": "High",
+      "cvss": 7.5,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "indicator_type": "software",
+      "rule": "CVE-2014-0224",
+      "severity": "Medium",
+      "cvss": 6.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "indicator_type": "software",
+      "rule": "CVE-2014-3571",
+      "severity": "Medium",
+      "cvss": 5.0,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "indicator_type": "software",
+      "rule": "CVE-2014-3470",
+      "severity": "Medium",
+      "cvss": 4.3,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "indicator_type": "software",
+      "rule": "CVE-2015-0292",
+      "severity": "High",
+      "cvss": 7.5,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "indicator_type": "software",
+      "rule": "CVE-2016-2108",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "indicator_type": "software",
+      "rule": "CVE-2016-2179",
+      "severity": "High",
+      "cvss": 7.5,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "indicator_type": "software",
+      "rule": "CVE-2015-1789",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "indicator_type": "software",
+      "rule": "CVE-2016-6304",
+      "severity": "High",
+      "cvss": 7.5,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssl:1.0.1@WIN-SRV-01",
+      "indicator_type": "software",
+      "rule": "CVE-2016-6306",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "indicator_type": "software",
+      "rule": "CVE-2021-41773",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "indicator_type": "software",
+      "rule": "CVE-2021-42013",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "indicator_type": "software",
+      "rule": "CVE-2021-44790",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "indicator_type": "software",
+      "rule": "CVE-2022-22719",
+      "severity": "High",
+      "cvss": 7.5,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "indicator_type": "software",
+      "rule": "CVE-2022-22720",
+      "severity": "High",
+      "cvss": 7.3,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "indicator_type": "software",
+      "rule": "CVE-2022-22721",
+      "severity": "High",
+      "cvss": 8.1,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "indicator_type": "software",
+      "rule": "CVE-2022-23943",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "indicator_type": "software",
+      "rule": "CVE-2023-25690",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "indicator_type": "software",
+      "rule": "CVE-2023-27522",
+      "severity": "High",
+      "cvss": 7.5,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "apache_http_server:2.4.49@WIN-SRV-02",
+      "indicator_type": "software",
+      "rule": "CVE-2024-27316",
+      "severity": "High",
+      "cvss": 7.5,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "indicator_type": "software",
+      "rule": "CVE-2016-6210",
+      "severity": "Medium",
+      "cvss": 5.3,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "indicator_type": "software",
+      "rule": "CVE-2016-10708",
+      "severity": "Medium",
+      "cvss": 5.3,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "indicator_type": "software",
+      "rule": "CVE-2018-15473",
+      "severity": "Medium",
+      "cvss": 5.3,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "indicator_type": "software",
+      "rule": "CVE-2019-6109",
+      "severity": "Medium",
+      "cvss": 6.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "indicator_type": "software",
+      "rule": "CVE-2019-6111",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "indicator_type": "software",
+      "rule": "CVE-2020-14145",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "indicator_type": "software",
+      "rule": "CVE-2021-41617",
+      "severity": "High",
+      "cvss": 7.0,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "indicator_type": "software",
+      "rule": "CVE-2023-38408",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "indicator_type": "software",
+      "rule": "CVE-2023-48795",
+      "severity": "Medium",
+      "cvss": 5.9,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "openssh:7.2@WIN-SRV-03",
+      "indicator_type": "software",
+      "rule": "CVE-2023-51385",
+      "severity": "Medium",
+      "cvss": 6.5,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "indicator_type": "software",
+      "rule": "CVE-2014-6271",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "indicator_type": "software",
+      "rule": "CVE-2014-7169",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "indicator_type": "software",
+      "rule": "CVE-2014-6277",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "indicator_type": "software",
+      "rule": "CVE-2014-6278",
+      "severity": "Critical",
+      "cvss": 9.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "indicator_type": "software",
+      "rule": "CVE-2014-7186",
+      "severity": "Critical",
+      "cvss": 10.0,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "indicator_type": "software",
+      "rule": "CVE-2014-7187",
+      "severity": "Critical",
+      "cvss": 10.0,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "indicator_type": "software",
+      "rule": "CVE-2016-7543",
+      "severity": "High",
+      "cvss": 7.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    },
+    {
+      "indicator": "bash:4.2@LIN-SRV-04",
+      "indicator_type": "software",
+      "rule": "CVE-2019-9924",
+      "severity": "High",
+      "cvss": 7.8,
+      "action": "notification",
+      "recommendation": "Установить патч / обновить ПО до актуальной версии"
+    }
+  ]
+}

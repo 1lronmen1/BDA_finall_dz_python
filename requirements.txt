@@ -1,0 +1,5 @@
+requests>=2.31
+pandas>=2.0
+matplotlib>=3.7
+seaborn>=0.13
+vulners>=4.2

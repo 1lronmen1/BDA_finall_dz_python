@@ -1,0 +1,41 @@
+{
+  "192.168.1.42": {
+    "data": {
+      "attributes": {
+        "last_analysis_stats": {
+          "malicious": 12,
+          "suspicious": 3,
+          "harmless": 50,
+          "undetected": 5
+        },
+        "reputation": -85
+      }
+    }
+  },
+  "beacon.evil-domain.com": {
+    "data": {
+      "attributes": {
+        "last_analysis_stats": {
+          "malicious": 8,
+          "suspicious": 2,
+          "harmless": 40,
+          "undetected": 10
+        },
+        "reputation": -60
+      }
+    }
+  },
+  "google.com": {
+    "data": {
+      "attributes": {
+        "last_analysis_stats": {
+          "malicious": 0,
+          "suspicious": 0,
+          "harmless": 70,
+          "undetected": 5
+        },
+        "reputation": 500
+      }
+    }
+  }
+}

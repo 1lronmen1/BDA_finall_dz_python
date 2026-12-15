@@ -1,0 +1,30 @@
+﻿ip,reason,severity,timestamp
+ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+lfuqyoo20yzew4tk9ahpx800uf8pqs5fi1zv0ltggywh.malicious-c2.net,High-entropy label (DGA),High,2026-12-15T19:42:18+00:00
+beacon.evil-domain.com,Frequent queries to rare domain,High,2026-12-15T19:42:18+00:00
+192.168.1.23,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-15T19:42:18+00:00
+192.168.1.27,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-15T19:42:18+00:00
+192.168.1.25,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-15T19:42:18+00:00
+192.168.1.28,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-15T19:42:18+00:00
+192.168.1.42,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-15T19:42:18+00:00
+192.168.1.47,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-15T19:42:18+00:00
+192.168.1.16,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-15T19:42:18+00:00
+192.168.1.13,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-15T19:42:18+00:00
+192.168.1.32,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-15T19:42:18+00:00
+192.168.1.38,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-15T19:42:18+00:00
+192.168.1.26,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-15T19:42:18+00:00
+192.168.1.19,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-15T19:42:18+00:00
+192.168.1.50,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-15T19:42:18+00:00

@@ -1,0 +1,22 @@
+[
+  {
+    "software": "openssl",
+    "version": "1.0.1",
+    "host": "WIN-SRV-01"
+  },
+  {
+    "software": "apache_http_server",
+    "version": "2.4.49",
+    "host": "WIN-SRV-02"
+  },
+  {
+    "software": "openssh",
+    "version": "7.2",
+    "host": "WIN-SRV-03"
+  },
+  {
+    "software": "bash",
+    "version": "4.2",
+    "host": "LIN-SRV-04"
+  }
+]

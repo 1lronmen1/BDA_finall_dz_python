@@ -1,0 +1,64 @@
+{
+  "openssl:1.0.1": [
+    {"id": "CVE-2014-0160", "cvss": 7.5, "title": "OpenSSL Heartbleed: memory disclosure in TLS heartbeat"},
+    {"id": "CVE-2014-0224", "cvss": 6.8, "title": "OpenSSL SSL/TLS MITM vulnerability"},
+    {"id": "CVE-2014-3571", "cvss": 5.0, "title": "OpenSSL DTLS invalid fragment DoS"},
+    {"id": "CVE-2014-3470", "cvss": 4.3, "title": "OpenSSL Anonymous ECDH DoS"},
+    {"id": "CVE-2015-0292", "cvss": 7.5, "title": "OpenSSL Base64 decode vulnerability"},
+    {"id": "CVE-2016-2108", "cvss": 9.8, "title": "OpenSSL Memory corruption in ASN.1 encoder"},
+    {"id": "CVE-2016-2179", "cvss": 7.5, "title": "OpenSSL DTLS buffered message DoS"},
+    {"id": "CVE-2015-1789", "cvss": 5.9, "title": "OpenSSL out-of-bounds read in X509_cmp_time"},
+    {"id": "CVE-2016-6304", "cvss": 7.5, "title": "OpenSSL OCSP Status Request unbounded memory growth"},
+    {"id": "CVE-2016-6306", "cvss": 5.9, "title": "OpenSSL Certificate message OOB reads"}
+  ],
+  "apache_http_server:2.4.49": [
+    {"id": "CVE-2021-41773", "cvss": 9.8, "title": "Apache HTTP Server path traversal and RCE"},
+    {"id": "CVE-2021-42013", "cvss": 9.8, "title": "Apache HTTP Server Path Traversal and RCE (incomplete fix)"},
+    {"id": "CVE-2021-44790", "cvss": 9.8, "title": "Apache HTTP Server mod_lua buffer overflow"},
+    {"id": "CVE-2022-22719", "cvss": 7.5, "title": "Apache HTTP Server mod_lua Read beyond bounds"},
+    {"id": "CVE-2022-22720", "cvss": 7.3, "title": "Apache HTTP Server HTTP Request Smuggling"},
+    {"id": "CVE-2022-22721", "cvss": 8.1, "title": "Apache HTTP Server core buffer overflow"},
+    {"id": "CVE-2022-23943", "cvss": 9.8, "title": "Apache HTTP Server mod_sed out-of-bounds write"},
+    {"id": "CVE-2023-25690", "cvss": 9.8, "title": "Apache HTTP Server mod_proxy HTTP Request Smuggling"},
+    {"id": "CVE-2023-27522", "cvss": 7.5, "title": "Apache HTTP Server mod_proxy_http response splitting"},
+    {"id": "CVE-2024-27316", "cvss": 7.5, "title": "Apache HTTP Server HTTP/2 DoS"}
+  ],
+  "openssh:7.2": [
+    {"id": "CVE-2016-6210", "cvss": 5.3, "title": "OpenSSH user enumeration via timing"},
+    {"id": "CVE-2016-10708", "cvss": 5.3, "title": "OpenSSH remote DoS via invalid packets"},
+    {"id": "CVE-2018-15473", "cvss": 5.3, "title": "OpenSSH user enumeration vulnerability"},
+    {"id": "CVE-2019-6109", "cvss": 6.8, "title": "OpenSSH scp client command injection"},
+    {"id": "CVE-2019-6111", "cvss": 5.9, "title": "OpenSSH scp arbitrary file overwrite"},
+    {"id": "CVE-2020-14145", "cvss": 5.9, "title": "OpenSSH host key verification bypass"},
+    {"id": "CVE-2021-41617", "cvss": 7.0, "title": "OpenSSH privilege escalation via AuthorizedKeysCommand"},
+    {"id": "CVE-2023-38408", "cvss": 9.8, "title": "OpenSSH remote code execution in PKCS#11"},
+    {"id": "CVE-2023-48795", "cvss": 5.9, "title": "OpenSSH Terrapin Attack"},
+    {"id": "CVE-2023-51385", "cvss": 6.5, "title": "OpenSSH OS command injection via ProxyCommand"}
+  ],
+  "bash:4.2": [
+    {"id": "CVE-2014-6271", "cvss": 9.8, "title": "Shellshock: arbitrary code execution via env vars"},
+    {"id": "CVE-2014-7169", "cvss": 9.8, "title": "Shellshock: incomplete fix for CVE-2014-6271"},
+    {"id": "CVE-2014-6277", "cvss": 9.8, "title": "Shellshock: malformed function definition"},
+    {"id": "CVE-2014-6278", "cvss": 9.8, "title": "Shellshock: stack overflow in parser"},
+    {"id": "CVE-2014-7186", "cvss": 10.0, "title": "Shellshock: out-of-bounds memory access"},
+    {"id": "CVE-2014-7187", "cvss": 10.0, "title": "Shellshock: off-by-one in parser"},
+    {"id": "CVE-2016-7543", "cvss": 7.8, "title": "Bash local privilege escalation"},
+    {"id": "CVE-2019-9924", "cvss": 7.8, "title": "Bash restricted shell bypass"}
+  ],
+  "nginx:1.18.0": [
+    {"id": "CVE-2021-23017", "cvss": 7.7, "title": "nginx resolver off-by-one in DNS response"},
+    {"id": "CVE-2023-44487", "cvss": 7.5, "title": "HTTP/2 Rapid Reset DoS"},
+    {"id": "CVE-2024-7347", "cvss": 4.7, "title": "nginx buffer overread in mp4 module"}
+  ],
+  "mysql:5.7.30": [
+    {"id": "CVE-2020-14812", "cvss": 4.9, "title": "MySQL Server privilege escalation"},
+    {"id": "CVE-2021-2307", "cvss": 4.9, "title": "MySQL Server unauthorized read"},
+    {"id": "CVE-2022-21454", "cvss": 6.5, "title": "MySQL Server DoS"}
+  ],
+  "log4j:2.14.1": [
+    {"id": "CVE-2021-44228", "cvss": 10.0, "title": "Log4Shell: remote code execution"},
+    {"id": "CVE-2021-45046", "cvss": 9.0, "title": "Log4Shell: incomplete fix DoS"},
+    {"id": "CVE-2021-45105", "cvss": 7.5, "title": "Log4j2 DoS via recursive lookups"},
+    {"id": "CVE-2021-44832", "cvss": 6.6, "title": "Log4j2 RCE via JDBC Appender"}
+  ]
+}

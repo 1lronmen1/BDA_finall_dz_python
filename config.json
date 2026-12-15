@@ -1,0 +1,23 @@
+{
+  "cvss_threshold": 1.0,
+  "high_severity_blocks": true,
+  "api": {
+    "mode": "auto",
+    "virustotal_enabled": true,
+    "vulners_enabled": true,
+    "vulners_use_sdk": true,
+    "vulners_delay": 6.0,
+    "timeout": 15,
+    "max_lookups": 3
+  },
+  "smtp": {
+    "enabled": false,
+    "host": "",
+    "port": 465,
+    "use_tls": true,
+    "from": "",
+    "to": "",
+    "user": "",
+    "password": ""
+  }
+}
