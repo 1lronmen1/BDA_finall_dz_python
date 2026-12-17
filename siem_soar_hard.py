@@ -42,66 +42,16 @@ from siem_soar_lite import (
     analyze_api, Notifier, print_block_banner,
     plot_cvss_distribution,
 )
+from rules import (
+    RISK_WEIGHTS_DEFAULT,
+    calculate_risk_score,
+    classify_risk_level,
+    get_risk_thresholds,
+    get_risk_weights,
+    response_action_for_level,
+)
 
 logger = logging.getLogger("threat_monitor_hard")
-
-
-# ==========================================================
-# БЛОК А. RISK SCORE
-# ==========================================================
-RISK_WEIGHTS_DEFAULT = {"cvss": 0.70, "vt": 0.20, "freq": 0.10}
-
-
-def calculate_risk_score(
-    cvss: float | None,
-    vt_malicious: int | None,
-    freq: int | None,
-    weights: dict | None = None,
-) -> float:
-    """risk_score ∈ [0, 10] по формуле:
-        score = w_cvss * cvss
-              + w_vt   * (min(vt, 20) / 20) * 10
-              + w_freq * (min(freq, 10) / 10) * 10
-    """
-    if weights is None:
-        weights = RISK_WEIGHTS_DEFAULT
-
-    cv = float(cvss) if (cvss is not None and not pd.isna(cvss)) else 0.0
-    cv = max(0.0, min(cv, 10.0))
-
-    vt = max(0, int(vt_malicious or 0))
-    vt_scaled = min(vt, 20) / 20.0 * 10.0
-
-    fq = max(0, int(freq or 0))
-    fq_scaled = min(fq, 10) / 10.0 * 10.0
-
-    score = (
-        weights["cvss"] * cv
-        + weights["vt"] * vt_scaled
-        + weights["freq"] * fq_scaled
-    )
-    return round(max(0.0, min(score, 10.0)), 2)
-
-
-def classify_risk_level(score: float) -> str:
-    """score → уровень: low / medium / high / critical."""
-    if score >= 8.5:
-        return "critical"
-    if score >= 6.5:
-        return "high"
-    if score >= 4.0:
-        return "medium"
-    return "low"
-
-
-def response_action_for_level(level: str) -> str:
-    """Действие по уровню риска."""
-    return {
-        "critical": "block+notify",
-        "high": "notify",
-        "medium": "notify",
-        "low": "log",
-    }.get(level, "log")
 
 
 # ==========================================================
@@ -113,14 +63,30 @@ _VT_RULE_RE = re.compile(r"(\d+)\s+malicious", re.IGNORECASE)
 def correlate_threats(
     log_threats: pd.DataFrame,
     api_threats: pd.DataFrame,
-    weights: dict | None = None,
+    config: dict | None = None,
 ) -> pd.DataFrame:
-    """Сопоставляет источники по indicator, обогащает и скорит."""
+    """Сопоставляет источники по indicator, обогащает и скорит.
+
+    Args:
+        log_threats: сработки из логов Suricata.
+        api_threats: сработки из VirusTotal / Vulners.
+        config: результат ``load_config()``. Из него берутся веса
+            (``risk_weights``) и пороги уровней
+            (``risk_level_thresholds``). Если None — значения
+            по умолчанию из ``rules.py``.
+
+    Returns:
+        DataFrame с добавленными колонками ``freq_in_logs``,
+        ``vt_malicious``, ``risk_score``, ``risk_level``.
+    """
     base_cols = THREAT_COLUMNS + [
         "freq_in_logs", "vt_malicious", "risk_score", "risk_level",
     ]
     if log_threats.empty and api_threats.empty:
         return pd.DataFrame(columns=base_cols)
+
+    weights = get_risk_weights(config)
+    thresholds = get_risk_thresholds(config)
 
     freq_map: dict[str, int] = {}
     if not log_threats.empty and "indicator" in log_threats.columns:
@@ -154,7 +120,9 @@ def correlate_threats(
         ),
         axis=1,
     )
-    merged["risk_level"] = merged["risk_score"].apply(classify_risk_level)
+    merged["risk_level"] = merged["risk_score"].apply(
+        lambda s: classify_risk_level(s, thresholds)
+    )
     return merged
 
 
@@ -452,8 +420,7 @@ def run_pipeline_hard(
         api_threats = pd.DataFrame(columns=THREAT_COLUMNS)
     logger.info("Угроз по API: %d", len(api_threats))
 
-    weights = config.get("risk_weights", RISK_WEIGHTS_DEFAULT)
-    threats = correlate_threats(log_threats, api_threats, weights)
+    threats = correlate_threats(log_threats, api_threats, config)
     logger.info("Всего угроз: %d", len(threats))
 
     notifier = Notifier(config, env) if use_notifier else None

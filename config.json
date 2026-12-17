@@ -1,23 +1,64 @@
 {
   "cvss_threshold": 1.0,
   "high_severity_blocks": true,
+
   "api": {
     "mode": "auto",
     "virustotal_enabled": true,
     "vulners_enabled": true,
-    "vulners_use_sdk": true,
-    "vulners_delay": 6.0,
     "timeout": 15,
-    "max_lookups": 3
+    "max_lookups": 10,
+    "vulners_delay_sec": 6
   },
+
+  "rules": {
+    "dns": {
+      "dga_min_label_len": 12,
+      "dga_min_entropy": 3.5,
+      "long_domain_len": 40,
+      "deep_subdomain_dots": 5,
+      "freq_min_count": 5,
+      "freq_max_unique_src": 3,
+      "suspicious_tlds": [
+        "ru", "cn", "tk", "top", "xyz", "zip", "work", "click",
+        "download", "review", "country", "gq", "ml", "cf"
+      ],
+      "oob_pattern": "(?i)(dnslog|burpcollab|ngrok|interactsh|canarytokens|ceye)"
+    },
+    "suricata_alert_severity_map": {
+      "1": "High",
+      "2": "Medium",
+      "3": "Low"
+    },
+    "virustotal": {
+      "high_malicious": 3,
+      "critical_malicious": 10
+    }
+  },
+
+  "risk_weights": {
+    "cvss": 0.70,
+    "vt": 0.20,
+    "freq": 0.10
+  },
+  "risk_level_thresholds": {
+    "critical": 8.5,
+    "high": 6.5,
+    "medium": 4.0
+  },
+
+  "reaction": {
+    "mode": "mock",
+    "backend": "none",
+    "api_url": "http://firewall.local/api/block",
+    "iptables_chain": "INPUT"
+  },
+
+  "notifications": {
+    "channel": "email"
+  },
+
   "smtp": {
-    "enabled": false,
-    "host": "",
-    "port": 465,
-    "use_tls": true,
-    "from": "",
-    "to": "",
-    "user": "",
-    "password": ""
+    "enabled": false
   }
 }

@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import ipaddress
 import json
-import math
 import os
 import random
 import re
@@ -20,7 +19,6 @@ import smtplib
 import string
 import sys
 import time
-from collections import Counter
 from datetime import datetime, timezone
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -38,6 +36,16 @@ try:
     from vulners import Vulners
 except ImportError:
     Vulners = None
+
+from rules import (
+    add_dns_frequency_rule,
+    classify_dns_query,
+    classify_suricata_alert,
+    classify_virustotal,
+    get_rules,
+    severity_from_cvss,
+    shannon,
+)
 
 sns.set_theme(style="whitegrid")
 plt.rcParams["font.sans-serif"] = ["Segoe UI", "Arial", "DejaVu Sans"]
@@ -177,19 +185,6 @@ def _mask_secret(s: str) -> str:
     if len(s) > 10:
         return f"{s[:6]}...{s[-4:]}"
     return s
-
-
-def severity_from_cvss(cvss: float) -> str:
-    """Переводит CVSS-балл в словесную критичность."""
-    if cvss >= 9.0:
-        return "Critical"
-    if cvss >= 7.0:
-        return "High"
-    if cvss >= 4.0:
-        return "Medium"
-    if cvss > 0.0:
-        return "Low"
-    return "None"
 
 
 def is_private_ip(s: str) -> bool:
@@ -339,48 +334,16 @@ def load_events(path: Path) -> pd.DataFrame:
     return pd.json_normalize(records)
 
 
-SUSPICIOUS_TLDS = {
-    "ru", "cn", "tk", "top", "xyz", "zip", "work", "click",
-    "download", "review", "country", "gq", "ml", "cf",
-}
-OOB_RE = re.compile(
-    r"(?i)(dnslog|burpcollab|ngrok|interactsh|canarytokens|ceye)")
+def analyze_logs(
+    df: pd.DataFrame, rules: dict | None = None,
+) -> pd.DataFrame:
+    """Применяет правила детекции к загруженным EVE-логам.
 
-
-def shannon(s: str) -> float:
-    """Вычисляет энтропию Шеннона строки (бит/символ)."""
-    if not s:
-        return 0.0
-    c, n = Counter(s), len(s)
-    return -sum((v / n) * math.log2(v / n) for v in c.values())
-
-
-def classify_dns_query(q: str, qtype: str) -> list[dict]:
-    """Применяет DNS-эвристики к одному запросу (query, qtype)."""
-    if not q:
-        return []
-    hits: list[dict] = []
-    labels = [x for x in q.split(".") if x]
-    if len(q) > 40:
-        hits.append({"category": "Long domain name",
-                     "severity": "Medium"})
-    if q.count(".") >= 5:
-        hits.append({"category": "Deep subdomain", "severity": "Medium"})
-    if labels and len(labels[0]) > 12 and shannon(labels[0]) > 3.5:
-        hits.append({"category": "High-entropy label (DGA)",
-                     "severity": "High"})
-    if q.rsplit(".", 1)[-1] in SUSPICIOUS_TLDS:
-        hits.append({"category": "Suspicious TLD", "severity": "Medium"})
-    if OOB_RE.search(q):
-        hits.append({"category": "OOB / C2 service", "severity": "High"})
-    if qtype.upper() == "TXT" and len(q) > 25:
-        hits.append({"category": "Unusual TXT query",
-                     "severity": "Medium"})
-    return hits
-
-
-def analyze_logs(df: pd.DataFrame) -> pd.DataFrame:
-    """Применяет правила детекции к загруженным EVE-логам."""
+    Args:
+        df: события EVE.
+        rules: результат ``rules.get_rules(config)`` или None —
+            тогда используются значения по умолчанию из ``rules.py``.
+    """
     if df.empty or "event_type" not in df.columns:
         return pd.DataFrame(columns=THREAT_COLUMNS)
     threats: list[dict] = []
@@ -390,7 +353,7 @@ def analyze_logs(df: pd.DataFrame) -> pd.DataFrame:
         for _, row in dns.iterrows():
             q = str(row.get("dns.rrname", "")).lower().strip(".")
             qtype = str(row.get("dns.rrtype", ""))
-            for h in classify_dns_query(q, qtype):
+            for h in classify_dns_query(q, qtype, rules=rules):
                 threats.append({
                     "source": "suricata_logs",
                     "indicator_type": "domain",
@@ -401,44 +364,28 @@ def analyze_logs(df: pd.DataFrame) -> pd.DataFrame:
                     "evidence": f"{row.get('src_ip')} -> {q} ({qtype})",
                 })
 
-    if not dns.empty and {"dns.rrname", "src_ip"}.issubset(dns.columns):
-        dns["query"] = (dns["dns.rrname"].astype(str)
-                        .str.lower().str.strip("."))
-        dns["src"] = dns["src_ip"].astype(str)
-        per_pair = (dns.groupby(["src", "query"]).size()
-                    .reset_index(name="count"))
-        per_q = (dns.groupby("query")["src"].nunique()
-                 .reset_index(name="nuniq"))
-        merged = per_pair.merge(per_q, on="query", how="left")
-        flagged = merged[(merged["count"] >= 5)
-                         & (merged["nuniq"] <= 3)]
-        for _, f in flagged.iterrows():
-            threats.append({
-                "source": "suricata_logs",
-                "indicator_type": "domain",
-                "indicator": f["query"],
-                "rule": "Frequent queries to rare domain",
-                "severity": "High",
-                "cvss": None,
-                "evidence": f"src={f['src']}, count={f['count']}, "
-                            f"unique_src={f['nuniq']}",
-            })
+    for hit in add_dns_frequency_rule(dns, rules=rules):
+        threats.append({
+            "source": "suricata_logs",
+            "indicator_type": "domain",
+            "indicator": hit["indicator"],
+            "rule": hit["category"],
+            "severity": hit["severity"],
+            "cvss": None,
+            "evidence": hit["evidence"],
+        })
 
     alerts = df[df["event_type"] == "alert"].copy()
-    sev_map = {1: "High", 2: "Medium", 3: "Low"}
     if not alerts.empty and "alert.signature" in alerts.columns:
         for _, row in alerts.iterrows():
             sev_raw = row.get("alert.severity", 3)
-            try:
-                sev_int = int(sev_raw) if pd.notna(sev_raw) else 3
-            except (TypeError, ValueError):
-                sev_int = 3
+            severity = classify_suricata_alert(sev_raw, rules=rules)
             threats.append({
                 "source": "suricata_logs",
                 "indicator_type": "ip",
                 "indicator": str(row.get("src_ip", "")),
                 "rule": str(row.get("alert.signature", "")),
-                "severity": sev_map.get(sev_int, "Low"),
+                "severity": severity,
                 "cvss": None,
                 "evidence": f"alert: {row.get('alert.signature')}",
             })
@@ -611,9 +558,13 @@ def vulners_search(
 
 def analyze_api(
     base_threats: pd.DataFrame, inventory: list[dict],
-    config: dict, env: dict,
+    config: dict, env: dict, rules: dict | None = None,
 ) -> pd.DataFrame:
-    """Анализирует угрозы через VirusTotal и Vulners."""
+    """Анализирует угрозы через VirusTotal и Vulners.
+
+    Args:
+        rules: результат ``rules.get_rules(config)`` или None.
+    """
     api_cfg = config.get("api", {})
     mode = api_cfg.get("mode", "auto")
     vt_key = env.get("VIRUSTOTAL_API_KEY", "")
@@ -645,14 +596,9 @@ def analyze_api(
                      .get("last_analysis_stats", {}))
             mal = int(stats.get("malicious", 0))
             sus = int(stats.get("suspicious", 0))
-            if mal + sus == 0:
+            sev = classify_virustotal(mal, sus, rules=rules)
+            if sev is None:
                 continue
-            if mal >= 10:
-                sev = "Critical"
-            elif mal >= 3:
-                sev = "High"
-            else:
-                sev = "Medium"
             api_threats.append({
                 "source": "virustotal",
                 "indicator_type": ("ip" if is_ip_literal(ioc)
@@ -1017,15 +963,19 @@ def run_pipeline(
     print(f"\n{C.BOLD}[1/5]{C.RESET} Загрузка логов...")
     df = load_events(log_path)
 
+    rules = get_rules(config)
+
     print(f"{C.BOLD}[2/5]{C.RESET} Анализ логов...")
-    log_threats = analyze_logs(df)
+    log_threats = analyze_logs(df, rules=rules)
     print(f"  Угроз по логам: "
           f"{C.BOLD}{len(log_threats)}{C.RESET}")
 
     print(f"{C.BOLD}[3/5]{C.RESET} Анализ через API...")
     inventory = (json.loads(inv_path.read_text(encoding="utf-8"))
                  if inv_path.exists() else [])
-    api_threats = analyze_api(log_threats, inventory, config, env)
+    api_threats = analyze_api(
+        log_threats, inventory, config, env, rules=rules,
+    )
     print(f"  Угроз по API: {C.BOLD}{len(api_threats)}{C.RESET}")
 
     threats = (pd.concat([log_threats, api_threats],
