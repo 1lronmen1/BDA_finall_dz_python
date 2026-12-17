@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import logging
 import os
 import random
 import re
@@ -28,6 +29,7 @@ from typing import Any
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 import requests
 import seaborn as sns
@@ -47,9 +49,15 @@ from rules import (
     shannon,
 )
 
-sns.set_theme(style="whitegrid")
+from reactions import dispatch_block
+from notifier import Notifier, send_telegram_message
+
+sns.set_theme(style="whitegrid", palette="deep")
 plt.rcParams["font.sans-serif"] = ["Segoe UI", "Arial", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
+plt.rcParams["figure.dpi"] = 100  # экран; при savefig переопределяется
+
+logger = logging.getLogger("siem_soar_lite")
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
@@ -203,6 +211,11 @@ def is_ip_literal(s: str) -> bool:
     """True, если строка — IPv4-литерал."""
     return _IS_IP_RE.match(s) is not None
 
+def _style_axes(ax) -> None:
+    """Единый стиль осей: grid только по y, убрать верх/право."""
+    ax.grid(axis="y", alpha=0.3, linestyle="-", linewidth=0.6)
+    ax.grid(axis="x", visible=False)
+    sns.despine(ax=ax)
 
 # ==========================================================
 # РЕКОМЕНДАЦИИ
@@ -611,12 +624,29 @@ def analyze_api(
             })
 
     if api_cfg.get("vulners_enabled", True) and inventory:
+        vulners_delay = float(api_cfg.get("vulners_delay_sec", 6))
+        skip_sleep = (mode == "mock")
+
+        if skip_sleep:
+            reason = (f"mock-режим: задержка Vulners "
+                      f"({vulners_delay:.1f} с) пропущена — "
+                      f"реальные запросы к API не выполняются")
+            logger.info(reason)
+            print(f"  {C.DIM}[mock] {reason}{C.RESET}")
+
         for item in inventory:
             sw = str(item.get("software", "")).strip()
             ver = str(item.get("version", "")).strip()
             if not sw or not ver:
                 continue
-            time.sleep(6)  # безопасная пауза для бесплатного тарифа
+
+            if not skip_sleep:
+                logger.info(
+                    "Пауза %.1f с перед запросом к Vulners (%s:%s)",
+                    vulners_delay, sw, ver,
+                )
+                time.sleep(vulners_delay)
+
             vulns = vulners_search(sw, ver, mode, vl_key, timeout)
             for v in vulns:
                 raw_cvss = v.get("cvss")
@@ -663,29 +693,28 @@ def print_block_banner(
 
 
 def respond(threats: pd.DataFrame, config: dict) -> list[dict]:
-    """Имитирует реагирование: блокировка IP/доменов + уведомления."""
+    """Реагирование: блокировка IP/доменов через reactions.dispatch_block.
+
+    Конкретное действие (mock / real + backend) определяется
+    ``config["reaction"]``. Баннер печатается только для IP и только
+    при новой блокировке. CSV-запись и дедупликация — в reactions.py.
+    """
     threshold = float(config.get("cvss_threshold", 1.0))
     high_blocks = bool(config.get("high_severity_blocks", True))
-    blocklist_path = OUT / "blocklist.csv"
-
-    existing_ips: set[str] = set()
-    existing_rows: list[dict] = []
-    if blocklist_path.exists():
-        try:
-            old = pd.read_csv(blocklist_path)
-            if "ip" in old.columns:
-                existing_rows = old.to_dict(orient="records")
-                existing_ips = set(old["ip"].astype(str))
-        except Exception:
-            pass
+    reaction_cfg = config.get("reaction") or {}
+    reaction_mode = str(reaction_cfg.get("mode", "mock")).lower()
+    reaction_backend = str(reaction_cfg.get("backend", "none")).lower()
 
     actions: list[dict] = []
     new_blocks: list[dict] = []
-    just_blocked: set[str] = set()
 
     if threats.empty:
         print(f"{C.YEL}[i]{C.RESET} Реагирование: угроз нет")
         return actions
+
+    print(f"{C.CYN}[i]{C.RESET} Реакция: "
+          f"mode={C.YEL}{reaction_mode}{C.RESET}, "
+          f"backend={C.YEL}{reaction_backend}{C.RESET}")
 
     for _, row in threats.iterrows():
         sev = str(row.get("severity", "Low"))
@@ -714,136 +743,50 @@ def respond(threats: pd.DataFrame, config: dict) -> list[dict]:
             "recommendation": rec,
         }
 
-        # Имитация блокировки: IP -> баннер + CSV, домен -> только CSV
+        # Решение о блокировке принимает reactions.dispatch_block —
+        # он же пишет в blocklist.csv и выполняет backend при mode=real.
         ind = str(row["indicator"])
-        is_new = (ind not in existing_ips and ind not in just_blocked)
-        if is_new:
+        res = dispatch_block(ind, rule, sev, config)
+
+        if res.get("blocked"):
             if row["indicator_type"] == "ip":
                 print_block_banner(ind, rule, sev, cvss_val)
-                new_blocks.append({
-                    "ip": ind, "reason": rule,
-                    "severity": sev, "timestamp": utc_now_iso(),
-                })
-                just_blocked.add(ind)
                 action["action"] = "blocked"
+                if res["backend"] not in ("mock",):
+                    action["action"] = "blocked+" + res["backend"]
             elif row["indicator_type"] == "domain":
-                new_blocks.append({
-                    "ip": ind, "reason": rule,
-                    "severity": sev, "timestamp": utc_now_iso(),
-                })
-                just_blocked.add(ind)
                 action["action"] = "blocked(domain)"
+
+            new_blocks.append({
+                "ip": ind,
+                "reason": rule,
+                "severity": sev,
+                "backend": res["backend"],
+                "note": res["note"],
+            })
 
         actions.append(action)
 
     if new_blocks:
-        pd.DataFrame(existing_rows + new_blocks).to_csv(
-            blocklist_path, index=False, encoding="utf-8-sig",
-        )
         print(f"\n{C.RED}{C.BOLD}{'─' * 68}{C.RESET}")
         print(f"{C.RED}{C.BOLD}  ЗАБЛОКИРОВАНО НОВЫХ "
-              f"IP/DNS-имен: {len(new_blocks)}{C.RESET}")
+              f"IP/DNS-имён: {len(new_blocks)}{C.RESET}")
         print(f"{C.RED}{C.BOLD}{'─' * 68}{C.RESET}")
         for b in new_blocks:
             print(f"  {C.RED}•{C.RESET} {C.BOLD}{b['ip']}{C.RESET} "
-                  f"({b['severity']}) — {b['reason']}")
-        print(f"{C.DIM}  → сохранено в {blocklist_path}{C.RESET}\n")
+                  f"({b['severity']}) [{C.DIM}{b['backend']}"
+                  f"{C.RESET}] — {b['reason']}")
+        print(f"{C.DIM}  → сохранено в "
+              f"{reaction_cfg.get('blocklist_path', 'output/blocklist.csv')}"
+              f"{C.RESET}\n")
 
     return actions
 
-
-class Notifier:
-    """Отправляет уведомления о найденных угрозах."""
-
-    def __init__(self, config: dict, env: dict):
-        smtp = config.get("smtp", {})
-        self.smtp = {
-            "enabled": bool(
-                smtp.get("enabled", False) or env.get("SMTP_HOST")),
-            "host": env.get("SMTP_HOST") or smtp.get("host", ""),
-            "port": int(env.get("SMTP_PORT") or smtp.get("port", 465)),
-            "use_tls": bool(smtp.get("use_tls", True)),
-            "from": env.get("SMTP_FROM") or smtp.get("from", ""),
-            "to": env.get("SMTP_TO") or smtp.get("to", ""),
-            "user": env.get("SMTP_USER") or smtp.get("user", ""),
-            "password": env.get("SMTP_PASSWORD")
-                        or smtp.get("password", ""),
-        }
-
-    def notify(self, actions: list[dict]) -> None:
-        """Отправляет уведомления в консоль и (если настроено) на email."""
-        if not actions:
-            print(f"{C.YEL}[NOTIFY]{C.RESET} "
-                  f"Событий для уведомления нет")
-            return
-        self._console(actions)
-        if self.smtp["enabled"] and self.smtp["host"]:
-            self._email(actions)
-
-    @staticmethod
-    def _console(actions: list[dict]) -> None:
-        """Выводит список действий в консоль."""
-        print(f"\n{C.BOLD}{C.CYN}[NOTIFY]{C.RESET} "
-              f"Событий для реагирования: "
-              f"{C.BOLD}{len(actions)}{C.RESET}")
-        for a in actions[:30]:
-            cvss = (f" {C.DIM}CVSS={a['cvss']:.1f}{C.RESET}"
-                    if a.get("cvss") is not None else "")
-            act_color = (C.RED if a["action"] == "blocked"
-                         else C.YEL)
-            print(f"  [{colored_severity(a['severity'])}] "
-                  f"{C.CYN}{a['indicator_type']}{C.RESET}"
-                  f"={a['indicator']}")
-            print(f"      {C.DIM}правило:{C.RESET} {a['rule']} "
-                  f"{C.DIM}действие:{C.RESET} "
-                  f"{act_color}{a['action']}{C.RESET}{cvss}")
-            if a.get("recommendation"):
-                print(f"      {C.GRN}→ рекомендация:{C.RESET} "
-                      f"{a['recommendation']}")
-        if len(actions) > 30:
-            print(f"  {C.DIM}... и ещё "
-                  f"{len(actions) - 30}{C.RESET}")
-
-    def _email(self, actions: list[dict]) -> None:
-        """Отправляет письмо со списком угроз через SMTP."""
-        s = self.smtp
-        try:
-            msg = MIMEMultipart()
-            msg["From"], msg["To"] = s["from"], s["to"]
-            msg["Subject"] = f"[Threat Monitor] {len(actions)} событий"
-            lines = []
-            for a in actions:
-                line = (f"[{a['severity']}] "
-                        f"{a['indicator_type']}={a['indicator']} "
-                        f"| {a['rule']} | action={a['action']}")
-                if a.get("recommendation"):
-                    line += f"\n    → {a['recommendation']}"
-                lines.append(line)
-            msg.attach(MIMEText("\n".join(lines), "plain", "utf-8"))
-            if s["port"] == 465:
-                with smtplib.SMTP_SSL(
-                    s["host"], s["port"], timeout=15,
-                ) as srv:
-                    if s["user"] and s["password"]:
-                        srv.login(s["user"], s["password"])
-                    srv.send_message(msg)
-            else:
-                with smtplib.SMTP(
-                    s["host"], s["port"], timeout=15,
-                ) as srv:
-                    if s["use_tls"]:
-                        srv.starttls()
-                    if s["user"] and s["password"]:
-                        srv.login(s["user"], s["password"])
-                    srv.send_message(msg)
-            print(f"{C.GRN}[EMAIL]{C.RESET} "
-                  f"Отправлено на {s['to']}")
-        except Exception as e:
-            print(f"{C.RED}[EMAIL]{C.RESET} Ошибка "
-                  f"({type(e).__name__}: {e}) — "
-                  f"уведомления выведены в консоль")
-
-
+# ==========================================================
+# ЭТАП 3. РЕАГИРОВАНИЕ
+# ==========================================================
+# Notifier переехал в notifier.py (каналы: email / telegram / both / none).
+# reactions.dispatch_block и Notifier импортированы в шапке файла.
 # ==========================================================
 # ЭТАП 4. ОТЧЁТЫ И ВИЗУАЛИЗАЦИЯ
 # ==========================================================
@@ -877,29 +820,101 @@ def export_reports(
     print(f"{C.GRN}[i]{C.RESET} Отчёты сохранены в {OUT}")
 
 
+def _cvss_bin_colors(n_bins: int = 10) -> list[str]:
+    """Палитра цветов для бинов CVSS: low → medium → high → critical."""
+    palette: list[str] = []
+    for i in range(n_bins):
+        if i >= 9:
+            palette.append("#c0392b")  # Critical (9–10)
+        elif i >= 7:
+            palette.append("#e67e22")  # High (7–9)
+        elif i >= 4:
+            palette.append("#f1c40f")  # Medium (4–7)
+        else:
+            palette.append("#27ae60")  # Low (0–4)
+    return palette
+
+
 def plot_cvss_distribution(threats: pd.DataFrame) -> None:
-    """Строит гистограмму CVSS или топ-5 индикаторов (fallback)."""
-    fig, ax = plt.subplots(figsize=(10, 6))
+    """Строит гистограмму CVSS или топ-5 индикаторов (fallback).
+
+    Оформление: цвет столбцов соответствует CVSS-классу
+    (low / medium / high / critical), над столбцами — подписи
+    количества, на графике — вертикальные линии порогов 7.0 и 9.0
+    и разбивка по severity в подзаголовке.
+    """
     cvss = (threats["cvss"].dropna().astype(float)
             if not threats.empty and "cvss" in threats.columns
             else pd.Series(dtype=float))
 
+    fig, ax = plt.subplots(figsize=(11, 6))
+
     if not cvss.empty:
         out_path = OUT / "cvss_distribution.png"
         bins = [i * 1.0 for i in range(11)]
-        ax.hist(cvss, bins=bins, edgecolor="black",
-                color="steelblue", alpha=0.85)
-        ax.axvline(7.0, color="orange",
-                   linestyle="--", label="High (7.0)")
-        ax.axvline(9.0, color="red",
-                   linestyle="--", label="Critical (9.0)")
-        ax.set_xlabel("CVSS Score")
-        ax.set_ylabel("Количество уязвимостей")
-        ax.set_title(f"Распределение CVSS-баллов (n={len(cvss)})")
-        ax.legend()
-        ax.grid(alpha=0.3)
+        colors = _cvss_bin_colors(len(bins) - 1)
+
+        # Считаем гистограмму через numpy — типы ndarray, без
+        # неоднозначных возвращаемых типов ax.hist.
+        counts_np, bin_edges = np.histogram(cvss, bins=bins)
+        counts_list = [int(c) for c in counts_np.tolist()]
+        widths = [float(bin_edges[i + 1] - bin_edges[i])
+                  for i in range(len(bin_edges) - 1)]
+        centers = [float(bin_edges[i]) + widths[i] / 2
+                   for i in range(len(widths))]
+
+        ax.bar(
+            centers, counts_list, width=widths,
+            color=colors, edgecolor="#222",
+            linewidth=0.8, alpha=0.9,
+        )
+
+        ymax = max(counts_list) if counts_list else 1
+        ymax = max(ymax, 1)
+
+        # Подписи количества над столбцами.
+        for center, count in zip(centers, counts_list):
+            if count > 0:
+                ax.text(
+                    center, count + ymax * 0.02,
+                    f"{count}",
+                    ha="center", va="bottom",
+                    fontsize=10, fontweight="bold",
+                    color="#222",
+                )
+
+        # Вертикальные пороги High / Critical.
+        ax.axvline(7.0, color="#e67e22", linestyle="--",
+                   linewidth=1.6, alpha=0.9,
+                   label="High (≥ 7.0)")
+        ax.axvline(9.0, color="#c0392b", linestyle="--",
+                   linewidth=1.6, alpha=0.9,
+                   label="Critical (≥ 9.0)")
+
+        # Разбивка по severity в подзаголовке.
+        from collections import Counter
+        by_sev = Counter(severity_from_cvss(c) for c in cvss)
+        order = ("Critical", "High", "Medium", "Low", "None")
+        breakdown = " · ".join(
+            f"{s}: {by_sev[s]}" for s in order if by_sev.get(s, 0)
+        )
+
+        ax.set_xlabel("CVSS-балл", fontsize=11)
+        ax.set_ylabel("Количество уязвимостей", fontsize=11)
+        ax.set_title(
+            f"Распределение CVSS-баллов (n={len(cvss)})"
+            + (f"\n{breakdown}" if breakdown else ""),
+            fontsize=13, fontweight="bold", pad=12,
+        )
         ax.set_xticks(range(0, 11))
+        ax.set_xlim(-0.5, 10.5)
+        ax.set_ylim(0, ymax * 1.15)
+        ax.legend(loc="upper left", framealpha=0.9,
+                  edgecolor="#bbb", fontsize=9)
+        _style_axes(ax)
+
     else:
+        # Fallback: CVSS-данных нет — топ-5 индикаторов.
         out_path = OUT / "top5_indicators.png"
         if not threats.empty and "indicator" in threats.columns:
             ip_threats = threats[threats["indicator_type"] == "ip"]
@@ -907,30 +922,55 @@ def plot_cvss_distribution(threats: pd.DataFrame) -> None:
                          else threats)
             top = source_df["indicator"].value_counts().head(5)
             if not top.empty:
-                sns.barplot(x=top.values, y=top.index, ax=ax,
-                            hue=top.index, palette="Reds_r",
-                            legend=False)
-                ax.set_title("Топ-5 индикаторов по числу "
-                             "срабатываний\n(CVSS-данных нет)")
-                ax.set_xlabel("Количество срабатываний")
-                ax.set_ylabel("IP / Домен")
-                for i, v in enumerate(top.values):
-                    ax.text(v, i, f" {v}",
-                            va="center", fontweight="bold")
+                labels = [str(x) for x in top.index]
+                values = [int(v) for v in top.values]
+                # Градиент от тёмно-красного к светло-оранжевому.
+                try:
+                    palette = list(
+                        sns.color_palette("Reds_r", n_colors=len(values))
+                    )
+                except Exception:
+                    palette = ["#c0392b"] * len(values)
+
+                bars = ax.barh(
+                    labels, values,
+                    color=palette,
+                    edgecolor="#222", linewidth=0.8,
+                )
+                vmax = max(values) if values else 1
+                for bar, v in zip(bars, values):
+                    ax.text(
+                        bar.get_width() + vmax * 0.01,
+                        bar.get_y() + bar.get_height() / 2,
+                        f"{v}",
+                        va="center", ha="left",
+                        fontsize=10, fontweight="bold",
+                        color="#222",
+                    )
+                ax.set_title(
+                    "Топ-5 индикаторов по числу срабатываний\n"
+                    "(CVSS-данных нет — построен резервный график)",
+                    fontsize=12, fontweight="bold", pad=12,
+                )
+                ax.set_xlabel("Количество срабатываний", fontsize=11)
+                ax.set_ylabel("IP / Домен", fontsize=11)
+                ax.set_xlim(0, vmax * 1.15)
+                _style_axes(ax)
             else:
-                ax.text(0.5, 0.5, "Нет данных",
-                        ha="center", va="center", fontsize=13)
+                ax.text(0.5, 0.5, "Нет данных для визуализации",
+                        ha="center", va="center",
+                        fontsize=13, color="#666")
                 ax.set_axis_off()
         else:
-            ax.text(0.5, 0.5, "Нет данных",
-                    ha="center", va="center", fontsize=13)
+            ax.text(0.5, 0.5, "Нет данных для визуализации",
+                    ha="center", va="center",
+                    fontsize=13, color="#666")
             ax.set_axis_off()
 
     fig.tight_layout()
-    fig.savefig(out_path, dpi=150, bbox_inches="tight")
+    fig.savefig(out_path, dpi=160, bbox_inches="tight")
     plt.close(fig)
     print(f"{C.GRN}[i]{C.RESET} График сохранён: {out_path}")
-
 
 # ==========================================================
 # КОНВЕЙЕР (Этапы 1–4)
@@ -1112,35 +1152,69 @@ def menu_api_keys(env: dict) -> None:
             env["VULNERS_API_KEY"] = ""
 
 
-def menu_email(env: dict, config: dict) -> None:
-    """Интерактивное меню настройки SMTP."""
+def menu_notifications(env: dict, config: dict) -> None:
+    """Интерактивное меню уведомлений: SMTP + Telegram + выбор канала."""
     while True:
-        _print_header("Настройки почты (.env)")
-        keys = ["SMTP_HOST", "SMTP_PORT", "SMTP_USER",
-                "SMTP_PASSWORD", "SMTP_FROM", "SMTP_TO"]
-        for key in keys:
+        _print_header("Уведомления (email / telegram)")
+        notif = config.get("notifications") or {}
+        channel = str(notif.get("channel", "email")).lower()
+        print(f"  Канал уведомлений: {C.YEL}{channel}{C.RESET}   "
+              f"{C.DIM}(email / telegram / both / none){C.RESET}")
+        print()
+        print(f"  {C.BOLD}SMTP (.env):{C.RESET}")
+        for key in ["SMTP_HOST", "SMTP_PORT", "SMTP_USER",
+                    "SMTP_PASSWORD", "SMTP_FROM", "SMTP_TO"]:
             val = env.get(key, "")
             if key == "SMTP_PASSWORD" and val:
                 val = "*" * len(val)
-            print(f"  [{key}] = "
+            print(f"    [{key}] = "
                   f"{C.YEL}{val or 'не задан'}{C.RESET}")
-        print("  [7] Отправить тестовое письмо")
+        print(f"  {C.BOLD}Telegram (.env):{C.RESET}")
+        for key in ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"]:
+            val = env.get(key, "")
+            if key.endswith("TOKEN") and val:
+                val = (f"{val[:6]}...{val[-4:]}"
+                       if len(val) > 10 else "*" * len(val))
+            print(f"    [{key}] = "
+                  f"{C.YEL}{val or 'не задан'}{C.RESET}")
+        print()
+        print("  [c] Выбрать канал (email / telegram / both / none)")
+        print("  [e] Отправить тестовое письмо (email)")
+        print("  [t] Отправить тестовое сообщение (telegram)")
         print("  [0] Назад")
+        print(f"  {C.DIM}Также можно ввести имя переменной: "
+              f"SMTP_HOST, SMTP_USER, TELEGRAM_BOT_TOKEN, …{C.RESET}")
 
-        c = _ask(
-            "\nВыбор ключа или действие: ",
-            {"0", "7", "SMTP_HOST", "SMTP_PORT", "SMTP_USER",
-             "SMTP_PASSWORD", "SMTP_FROM", "SMTP_TO"},
-        )
+        c = input("\nВыбор: ").strip()
         if c == "0":
             save_env(env)
-            print(f"{C.GRN}[i]{C.RESET} Сохранено в .env")
+            save_config(config)
+            print(f"{C.GRN}[i]{C.RESET} "
+                  f"Сохранено в .env и config.json")
             return
-        if c == "7":
+        if c == "c":
+            v = input("  Канал (email/telegram/both/none): ").strip().lower()
+            if v in ("email", "telegram", "both", "none"):
+                config.setdefault("notifications", {})["channel"] = v
+                save_config(config)
+                print(f"{C.GRN}[i]{C.RESET} Канал = {v}")
+            else:
+                print(f"{C.YEL}[!] Ожидается "
+                      f"email/telegram/both/none{C.RESET}")
+            continue
+        if c == "e":
             _test_email(env)
             continue
-        new_val = input(f"  {c}: ").strip()
-        env[c] = new_val
+        if c == "t":
+            _test_telegram(env)
+            continue
+        if c in ("SMTP_HOST", "SMTP_PORT", "SMTP_USER",
+                 "SMTP_PASSWORD", "SMTP_FROM", "SMTP_TO",
+                 "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):
+            new_val = input(f"  {c}: ").strip()
+            env[c] = new_val
+            continue
+        print(f"{C.YEL}[!] Неизвестный выбор: {c}{C.RESET}")
 
 
 def _test_email(env: dict) -> None:
@@ -1178,6 +1252,25 @@ def _test_email(env: dict) -> None:
               f"{type(e).__name__}: {e}{C.RESET}")
 
 
+def _test_telegram(env: dict) -> None:
+    """Отправить тестовое сообщение в Telegram (проверка настроек)."""
+    token = env.get("TELEGRAM_BOT_TOKEN", "")
+    chat_id = env.get("TELEGRAM_CHAT_ID", "")
+    if not token or not chat_id:
+        print(f"{C.RED}[!] Заполните TELEGRAM_BOT_TOKEN "
+              f"и TELEGRAM_CHAT_ID{C.RESET}")
+        return
+    ok, note = send_telegram_message(
+        token, chat_id,
+        "🛡 Threat Monitor: тестовое сообщение. Всё работает!",
+    )
+    if ok:
+        print(f"{C.GRN}[OK]{C.RESET} "
+              f"Тестовое сообщение отправлено в Telegram "
+              f"(chat_id={chat_id})")
+    else:
+        print(f"{C.RED}[!] Telegram: {note}{C.RESET}")
+
 def main_menu() -> None:
     """Главное меню приложения."""
     while True:
@@ -1189,7 +1282,7 @@ def main_menu() -> None:
             (C.GRN, "1", "▶  Запустить мониторинг (полный конвейер)"),
             (C.CYN, "2", "⚙  Настройки анализа (config.json)"),
             (C.CYN, "3", "[K] API-ключи (.env)"),
-            (C.CYN, "4", "✉  Настройки почты (.env)"),
+            (C.CYN, "4", "✉  Уведомления: email / telegram"),
             (C.CYN, "5", "[D] Открыть папку с отчётами"),
             (C.DIM, "0", "Выход"),
         ]
@@ -1222,7 +1315,7 @@ def main_menu() -> None:
         elif c == "3":
             menu_api_keys(env)
         elif c == "4":
-            menu_email(env, config)
+            menu_notifications(env, config)
         elif c == "5":
             ensure_dirs()
             try:
