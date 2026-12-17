@@ -17,14 +17,20 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from siem_soar_hard import (
+# Чистые функции — из rules.py (источник правил)
+from rules import (  # noqa: E402
     calculate_risk_score,
     classify_dns_query,
     classify_risk_level,
-    correlate_threats,
+    classify_suricata_alert,
+    classify_virustotal,
+    get_rules,
     response_action_for_level,
     severity_from_cvss,
 )
+
+# Специфика hard: корреляция источников
+from siem_soar_hard import correlate_threats  # noqa: E402
 
 
 # ---------- severity_from_cvss ----------
@@ -174,3 +180,131 @@ class TestCorrelateThreats:
         row = merged.iloc[0]
         assert row["risk_level"] in ("high", "critical")
         assert row["risk_score"] >= 6.0
+
+# ---------- config-driven поведение ----------
+class TestRulesFromConfig:
+    """Проверяет, что пороги и веса реально читаются из config."""
+
+    def test_get_rules_merges_partial(self):
+        # В config передали только один параметр — остальные берутся из дефолтов.
+        partial = {"rules": {"dns": {"dga_min_label_len": 99}}}
+        r = get_rules(partial)
+        assert r["dns"]["dga_min_label_len"] == 99      # переопределён
+        assert r["dns"]["long_domain_len"] == 40        # дефолт
+        assert "ru" in r["dns"]["suspicious_tlds"]      # дефолт
+
+    def test_get_rules_defaults_when_none(self):
+        r = get_rules(None)
+        assert r["dns"]["dga_min_label_len"] == 12
+        assert r["virustotal"]["critical_malicious"] == 10
+
+    def test_classify_dns_long_domain_respects_config(self):
+        # При пороге 40 короткий домен не ловится.
+        q = "a" * 30 + ".com"     # длина 34, < 40
+        rules_default = {"dns": {"long_domain_len": 40}}
+        hits = classify_dns_query(q, "A", rules=rules_default)
+        cats = {h["category"] for h in hits}
+        assert "Long domain name" not in cats
+
+        # При пороге 10 — ловится.
+        rules_strict = {"dns": {"long_domain_len": 10}}
+        hits = classify_dns_query(q, "A", rules=rules_strict)
+        cats = {h["category"] for h in hits}
+        assert "Long domain name" in cats
+
+    def test_classify_dns_suspicious_tld_from_config(self):
+        # Кастомный список TLD.
+        rules = {"dns": {"suspicious_tlds": ["evil"]}}
+        hits = classify_dns_query("foo.evil", "A", rules=rules)
+        assert any(h["category"] == "Suspicious TLD" for h in hits)
+
+        # А «.tk» из дефолтного списка теперь не считается.
+        hits_tk = classify_dns_query("foo.tk", "A", rules=rules)
+        assert not any(h["category"] == "Suspicious TLD" for h in hits_tk)
+
+    def test_classify_suricata_alert_from_config(self):
+        # Дефолтный маппинг.
+        assert classify_suricata_alert(1) == "High"
+        assert classify_suricata_alert(3) == "Low"
+
+        # Кастомный маппинг: 1 → Low.
+        custom = {"suricata_alert_severity_map": {"1": "Low"}}
+        assert classify_suricata_alert(1, rules=custom) == "Low"
+
+    def test_classify_virustotal_from_config(self):
+        # Дефолт: 10 детекций → Critical.
+        assert classify_virustotal(10, 0) == "Critical"
+
+        # Кастом: critical_malicious=5 — 5 детекций уже Critical.
+        custom = {"virustotal": {"critical_malicious": 5, "high_malicious": 1}}
+        assert classify_virustotal(5, 0, rules=custom) == "Critical"
+        assert classify_virustotal(1, 0, rules=custom) == "High"
+
+        # Нет детекций — None (не флагать).
+        assert classify_virustotal(0, 0) is None
+
+    def test_risk_score_weights_from_config(self):
+        # Базовый score с дефолтными весами.
+        s_default = calculate_risk_score(7.0, 10, 5)
+        # Те же входные данные, но вес CVSS поднят до 1.0 — score растёт.
+        s_cvss_heavy = calculate_risk_score(
+            7.0, 10, 5, weights={"cvss": 1.0, "vt": 0.0, "freq": 0.0}
+        )
+        assert s_cvss_heavy > s_default
+
+    def test_risk_level_thresholds_from_config(self):
+        # Дефолт: 8.5 → critical.
+        assert classify_risk_level(8.5) == "critical"
+        assert classify_risk_level(5.0) == "medium"
+
+        # Кастомные пороги: critical=5.0, high=3.0, medium=1.0.
+        t = {"critical": 5.0, "high": 3.0, "medium": 1.0}
+        assert classify_risk_level(5.0, thresholds=t) == "critical"
+        assert classify_risk_level(3.0, thresholds=t) == "high"
+        assert classify_risk_level(1.0, thresholds=t) == "medium"
+        assert classify_risk_level(0.5, thresholds=t) == "low"
+
+    def test_correlate_threats_uses_config_weights(self):
+        # Одна и та же пара лог+VT — разные веса → разный score.
+        log_df = pd.DataFrame([
+            {"source": "suricata_logs", "indicator_type": "ip",
+             "indicator": "1.2.3.4", "rule": "r",
+             "severity": "High", "cvss": None, "evidence": "e"},
+        ])
+        api_df = pd.DataFrame([
+            {"source": "virustotal", "indicator_type": "ip",
+             "indicator": "1.2.3.4",
+             "rule": "VT: 10 malicious / 0 suspicious",
+             "severity": "Critical", "cvss": None, "evidence": "{}"},
+        ])
+
+        # Всё внимание на VT-фактор.
+        cfg_vt = {"risk_weights": {"cvss": 0.0, "vt": 1.0, "freq": 0.0}}
+        # Всё внимание на CVSS.
+        cfg_cvss = {"risk_weights": {"cvss": 1.0, "vt": 0.0, "freq": 0.0}}
+
+        s_vt = correlate_threats(log_df, api_df, cfg_vt)["risk_score"].iloc[0]
+        s_cvss = correlate_threats(log_df, api_df, cfg_cvss)["risk_score"].iloc[0]
+
+        # У нас cvss=None во входных данных → s_cvss = 0, s_vt > 0.
+        assert s_vt > 0.0
+        assert s_cvss == 0.0
+
+    def test_correlate_threats_defaults_when_no_config(self):
+        # Без config (None) — используются дефолтные веса, поведение прежнее.
+        log_df = pd.DataFrame([
+            {"source": "suricata_logs", "indicator_type": "ip",
+             "indicator": "5.6.7.8", "rule": "r",
+             "severity": "High", "cvss": None, "evidence": "e"},
+        ])
+        api_df = pd.DataFrame([
+            {"source": "virustotal", "indicator_type": "ip",
+             "indicator": "5.6.7.8",
+             "rule": "VT: 12 malicious / 0 suspicious",
+             "severity": "Critical", "cvss": None, "evidence": "{}"},
+        ])
+        merged = correlate_threats(log_df, api_df)   # без config
+        row = merged.iloc[0]
+        assert row["vt_malicious"] == 12
+        assert row["risk_score"] > 0.0
+        assert row["risk_level"] in ("low", "medium", "high", "critical")
