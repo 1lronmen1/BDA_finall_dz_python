@@ -1058,9 +1058,20 @@ def _print_header(title: str) -> None:
 
 
 def menu_settings(config: dict) -> None:
-    """Интерактивное меню настройки config.json."""
+    """Интерактивное меню настройки config.json.
+
+    Позволяет править:
+        • пороги анализа (cvss_threshold, high_severity_blocks);
+        • API (mode, max_lookups, timeout, virustotal/vulners_enabled,
+          vulners_delay_sec);
+        • реакции (mode, backend, api_url, iptables_chain);
+        • канал уведомлений (notifications.channel).
+    """
     while True:
         api = config.setdefault("api", {})
+        reaction = config.setdefault("reaction", {})
+        notif = config.setdefault("notifications", {})
+
         _print_header("Настройки анализа (config.json)")
         rows = [
             ("1", "cvss_threshold",
@@ -1074,14 +1085,30 @@ def menu_settings(config: dict) -> None:
              api.get("virustotal_enabled", True)),
             ("7", "api.vulners_enabled",
              api.get("vulners_enabled", True)),
+            ("8", "api.vulners_delay_sec",
+             api.get("vulners_delay_sec", 6)),
+            ("9", "reaction.mode",
+             reaction.get("mode", "mock")),
+            ("a", "reaction.backend",
+             reaction.get("backend", "none")),
+            ("b", "reaction.api_url",
+             reaction.get("api_url", "")),
+            ("c", "reaction.iptables_chain",
+             reaction.get("iptables_chain", "INPUT")),
+            ("d", "notifications.channel",
+             notif.get("channel", "email")),
         ]
         for num, name, val in rows:
+            val_disp = val if val != "" else "(не задан)"
             print(f"  [{num}] {name:<24} = "
-                  f"{C.YEL}{val}{C.RESET}")
+                  f"{C.YEL}{val_disp}{C.RESET}")
         print("  [0] Назад")
 
-        c = _ask("\nВыбор: ",
-                 {"0", "1", "2", "3", "4", "5", "6", "7"})
+        c = _ask(
+            "\nВыбор: ",
+            {"0", "1", "2", "3", "4", "5", "6", "7",
+             "8", "9", "a", "b", "c", "d"},
+        )
         if c == "0":
             save_config(config)
             print(f"{C.GRN}[i]{C.RESET} "
@@ -1099,7 +1126,8 @@ def menu_settings(config: dict) -> None:
                 config["high_severity_blocks"] = (v == "true")
             elif c == "3":
                 v = input(
-                    "  api.mode (auto/mock/real): ").strip().lower()
+                    "  api.mode (auto/mock/real): "
+                ).strip().lower()
                 if v in {"auto", "mock", "real"}:
                     api["mode"] = v
                 else:
@@ -1121,9 +1149,49 @@ def menu_settings(config: dict) -> None:
                     "  vulners_enabled (true/false): "
                 ).strip().lower()
                 api["vulners_enabled"] = (v == "true")
+            elif c == "8":
+                v = float(input(
+                    "  vulners_delay_sec (0-60): ").strip())
+                api["vulners_delay_sec"] = v
+            elif c == "9":
+                v = input(
+                    "  reaction.mode (mock/real): "
+                ).strip().lower()
+                if v in {"mock", "real"}:
+                    reaction["mode"] = v
+                else:
+                    print(f"{C.YEL}[!] Ожидается "
+                          f"mock/real{C.RESET}")
+            elif c == "a":
+                v = input(
+                    "  reaction.backend "
+                    "(netsh/iptables/api/none): "
+                ).strip().lower()
+                if v in {"netsh", "iptables", "api", "none"}:
+                    reaction["backend"] = v
+                else:
+                    print(f"{C.YEL}[!] Ожидается "
+                          f"netsh/iptables/api/none{C.RESET}")
+            elif c == "b":
+                reaction["api_url"] = input(
+                    "  reaction.api_url: ").strip()
+            elif c == "c":
+                reaction["iptables_chain"] = (
+                    input("  reaction.iptables_chain "
+                          "(INPUT/FORWARD/OUTPUT): ").strip().upper()
+                )
+            elif c == "d":
+                v = input(
+                    "  notifications.channel "
+                    "(email/telegram/both/none): "
+                ).strip().lower()
+                if v in {"email", "telegram", "both", "none"}:
+                    notif["channel"] = v
+                else:
+                    print(f"{C.YEL}[!] Ожидается "
+                          f"email/telegram/both/none{C.RESET}")
         except ValueError:
             print(f"{C.RED}[!] Неверное значение{C.RESET}")
-
 
 def menu_api_keys(env: dict) -> None:
     """Интерактивное меню управления API-ключами."""
