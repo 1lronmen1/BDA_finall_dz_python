@@ -1,0 +1,596 @@
+"""siem_soar_hard.py — усиленная версия siem_soar_lite.py.
+
+Блок А (Корреляция и оценка риска):
+  • корреляция логов и API по indicator (IP / домен / ПО);
+  • risk_score = 0.7*CVSS + 0.2*min(VT,20)/2 + 0.1*min(freq,10)  ∈ [0,10];
+  • уровни: low / medium / high / critical;
+  • реагирование: critical -> блок+уведомл.; high/medium -> уведомл.; low -> журнал;
+  • risk_distribution.png.
+
+Блок Б (Надёжность и качество кода):
+  • .env / config.json вне кода, в git — только .env.example;
+  • argparse: --logs, --mode, --cvss-threshold, --format, --run, ...
+  • ошибки API/сети/файлов не роняют скрипт;
+  • logging в файл + консоль (WARNING+);
+  • автотесты в tests/test_siem_soar.py (pytest).
+
+Python 3.8+. Базовый siem_soar_lite.py должен лежать рядом.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+
+from siem_soar_lite import (
+    BASE, DATA, OUT, LOGS, INV, MOCK, THREAT_COLUMNS,
+    C, _configure_windows_console, _ask, _print_header, _mask_secret,
+    utc_now_iso, ensure_dirs,
+    load_config, load_env,
+    severity_from_cvss, get_recommendation,
+    generate_synthetic_eve, generate_software_inventory,
+    load_events, analyze_logs, classify_dns_query, shannon,
+    analyze_api, Notifier, print_block_banner,
+    plot_cvss_distribution,
+)
+
+logger = logging.getLogger("threat_monitor_hard")
+
+
+# ==========================================================
+# БЛОК А. RISK SCORE
+# ==========================================================
+RISK_WEIGHTS_DEFAULT = {"cvss": 0.70, "vt": 0.20, "freq": 0.10}
+
+
+def calculate_risk_score(
+    cvss: float | None,
+    vt_malicious: int | None,
+    freq: int | None,
+    weights: dict | None = None,
+) -> float:
+    """risk_score ∈ [0, 10] по формуле:
+        score = w_cvss * cvss
+              + w_vt   * (min(vt, 20) / 20) * 10
+              + w_freq * (min(freq, 10) / 10) * 10
+    """
+    if weights is None:
+        weights = RISK_WEIGHTS_DEFAULT
+
+    cv = float(cvss) if (cvss is not None and not pd.isna(cvss)) else 0.0
+    cv = max(0.0, min(cv, 10.0))
+
+    vt = max(0, int(vt_malicious or 0))
+    vt_scaled = min(vt, 20) / 20.0 * 10.0
+
+    fq = max(0, int(freq or 0))
+    fq_scaled = min(fq, 10) / 10.0 * 10.0
+
+    score = (
+        weights["cvss"] * cv
+        + weights["vt"] * vt_scaled
+        + weights["freq"] * fq_scaled
+    )
+    return round(max(0.0, min(score, 10.0)), 2)
+
+
+def classify_risk_level(score: float) -> str:
+    """score → уровень: low / medium / high / critical."""
+    if score >= 8.5:
+        return "critical"
+    if score >= 6.5:
+        return "high"
+    if score >= 4.0:
+        return "medium"
+    return "low"
+
+
+def response_action_for_level(level: str) -> str:
+    """Действие по уровню риска."""
+    return {
+        "critical": "block+notify",
+        "high": "notify",
+        "medium": "notify",
+        "low": "log",
+    }.get(level, "log")
+
+
+# ==========================================================
+# БЛОК А. КОРРЕЛЯЦИЯ
+# ==========================================================
+_VT_RULE_RE = re.compile(r"(\d+)\s+malicious", re.IGNORECASE)
+
+
+def correlate_threats(
+    log_threats: pd.DataFrame,
+    api_threats: pd.DataFrame,
+    weights: dict | None = None,
+) -> pd.DataFrame:
+    """Сопоставляет источники по indicator, обогащает и скорит."""
+    base_cols = THREAT_COLUMNS + [
+        "freq_in_logs", "vt_malicious", "risk_score", "risk_level",
+    ]
+    if log_threats.empty and api_threats.empty:
+        return pd.DataFrame(columns=base_cols)
+
+    freq_map: dict[str, int] = {}
+    if not log_threats.empty and "indicator" in log_threats.columns:
+        freq_map = {
+            str(k): int(v)
+            for k, v in (log_threats["indicator"].astype(str)
+                         .value_counts().items())
+        }
+
+    vt_map: dict[str, int] = {}
+    if not api_threats.empty and "indicator" in api_threats.columns:
+        vt_rows = api_threats[api_threats["source"] == "virustotal"]
+        for _, row in vt_rows.iterrows():
+            ind = str(row["indicator"])
+            m = _VT_RULE_RE.search(str(row.get("rule", "")))
+            if m:
+                vt_map[ind] = max(vt_map.get(ind, 0), int(m.group(1)))
+
+    merged = pd.concat([log_threats, api_threats], ignore_index=True)
+    merged["freq_in_logs"] = (merged["indicator"].astype(str)
+                              .map(lambda x: freq_map.get(str(x), 0)))
+    merged["vt_malicious"] = (merged["indicator"].astype(str)
+                              .map(lambda x: vt_map.get(str(x), 0)))
+
+    merged["risk_score"] = merged.apply(
+        lambda r: calculate_risk_score(
+            r.get("cvss"),
+            r.get("vt_malicious"),
+            r.get("freq_in_logs"),
+            weights,
+        ),
+        axis=1,
+    )
+    merged["risk_level"] = merged["risk_score"].apply(classify_risk_level)
+    return merged
+
+
+# ==========================================================
+# БЛОК А. РЕАГИРОВАНИЕ ПО УРОВНЮ
+# ==========================================================
+def _append_blocklist(ind: str, rule: str, sev: str) -> None:
+    """Добавляет indicator в output/blocklist.csv (с дедупликацией)."""
+    ensure_dirs()
+    path = OUT / "blocklist.csv"
+    rows, seen = [], set()
+    if path.exists():
+        try:
+            old = pd.read_csv(path)
+            if "ip" in old.columns:
+                rows = old.to_dict(orient="records")
+                seen = set(old["ip"].astype(str))
+        except Exception:
+            pass
+    if ind in seen:
+        return
+    rows.append({"ip": ind, "reason": rule,
+                 "severity": sev, "timestamp": utc_now_iso()})
+    pd.DataFrame(rows).to_csv(path, index=False, encoding="utf-8-sig")
+
+
+def respond_by_risk(
+    threats: pd.DataFrame,
+    config: dict,
+    notifier: Notifier | None = None,
+) -> list[dict]:
+    """critical → блокировка IP + уведомление; high/medium → уведомление;
+    low → только журнал."""
+    actions: list[dict] = []
+    if threats.empty:
+        logger.info("Реагирование: угроз нет")
+        return actions
+
+    for _, row in threats.iterrows():
+        level = str(row.get("risk_level", "low"))
+        action_type = response_action_for_level(level)
+        ind = str(row["indicator"])
+        rule = str(row["rule"])
+        sev = str(row["severity"])
+        raw_cvss = row.get("cvss")
+        cvss = (float(raw_cvss)
+                if (raw_cvss is not None and pd.notna(raw_cvss))
+                else None)
+        score = float(row.get("risk_score", 0.0))
+
+        action = {
+            "indicator": ind,
+            "indicator_type": row["indicator_type"],
+            "rule": rule,
+            "severity": sev,
+            "cvss": cvss,
+            "risk_score": score,
+            "risk_level": level,
+            "action": action_type,
+            "recommendation": get_recommendation(rule, sev, cvss),
+        }
+
+        if action_type == "block+notify":
+            if row["indicator_type"] == "ip":
+                print_block_banner(ind, rule, sev, cvss)
+                _append_blocklist(ind, rule, sev)
+                action["action"] = "blocked+notified"
+            else:
+                action["action"] = "notified"
+            logger.warning("[%s] %s | %s | score=%.2f",
+                           level.upper(), ind, rule, score)
+        elif action_type == "notify":
+            action["action"] = "notified"
+            logger.info("[%s] %s | %s | score=%.2f",
+                        level.upper(), ind, rule, score)
+        else:
+            action["action"] = "logged"
+            logger.debug("[%s] %s | %s | score=%.2f",
+                         level.upper(), ind, rule, score)
+
+        actions.append(action)
+
+    if notifier:
+        notify_actions = [a for a in actions
+                          if a["risk_level"] in ("critical", "high")]
+        notifier.notify(notify_actions)
+
+    return actions
+
+
+# ==========================================================
+# БЛОК А. ГРАФИК РАСПРЕДЕЛЕНИЯ ПО УРОВНЯМ
+# ==========================================================
+def plot_risk_distribution(threats: pd.DataFrame) -> None:
+    """Bar chart: сколько угроз каждого уровня риска."""
+    ensure_dirs()
+    out_path = OUT / "risk_distribution.png"
+    fig, ax = plt.subplots(figsize=(8, 5))
+
+    if threats.empty or "risk_level" not in threats.columns:
+        ax.text(0.5, 0.5, "Нет данных", ha="center",
+                va="center", fontsize=13)
+        ax.set_axis_off()
+    else:
+        counts = threats["risk_level"].value_counts()
+        counts = counts.reindex(
+            ["critical", "high", "medium", "low"], fill_value=0)
+        colors = {"critical": "#c0392b", "high": "#e67e22",
+                  "medium": "#f1c40f", "low": "#27ae60"}
+        labels = [str(x) for x in counts.index]
+        values = [int(v) for v in counts.values]
+        bars = ax.bar(
+            labels, values,
+            color=[colors.get(k, "#95a5a6") for k in labels],
+            edgecolor="black",
+        )
+        ax.set_title("Распределение угроз по уровням риска")
+        ax.set_xlabel("Уровень риска")
+        ax.set_ylabel("Количество угроз")
+        ax.grid(axis="y", alpha=0.3)
+        for bar, v in zip(bars, values):
+            if v > 0:
+                ax.text(bar.get_x() + bar.get_width() / 2, v,
+                        f"{v}", ha="center", va="bottom",
+                        fontweight="bold")
+
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    print(f"{C.GRN}[i]{C.RESET} График сохранён: {out_path}")
+
+
+# ==========================================================
+# БЛОК Б. РАСШИРЕННЫЕ ОТЧЁТЫ
+# ==========================================================
+def export_reports_hard(
+    threats: pd.DataFrame,
+    actions: list[dict],
+    config: dict,
+    formats: list[str],
+) -> None:
+    """Сохраняет отчёт в нужных форматах (json/csv)."""
+    ensure_dirs()
+    summary: dict[str, Any] = {
+        "generated_at": utc_now_iso(),
+        "total_threats": int(len(threats)),
+        "by_source": (threats.groupby("source").size().to_dict()
+                      if not threats.empty else {}),
+        "by_severity": (threats.groupby("severity").size().to_dict()
+                        if not threats.empty else {}),
+        "by_risk_level": (threats.groupby("risk_level").size().to_dict()
+                          if not threats.empty
+                          and "risk_level" in threats.columns else {}),
+        "response_actions": len(actions),
+        "cvss_threshold": config.get("cvss_threshold", 1.0),
+    }
+
+    if "json" in formats:
+        report = {
+            "summary": summary,
+            "threats": (threats.to_dict(orient="records")
+                        if not threats.empty else []),
+            "actions": actions,
+        }
+        (OUT / "report.json").write_text(
+            json.dumps(report, ensure_ascii=False,
+                       indent=2, default=str),
+            encoding="utf-8",
+        )
+        print(f"{C.GRN}[i]{C.RESET} Отчёт JSON: {OUT / 'report.json'}")
+
+    if "csv" in formats:
+        if threats.empty:
+            cols = THREAT_COLUMNS + [
+                "freq_in_logs", "vt_malicious",
+                "risk_score", "risk_level",
+            ]
+            pd.DataFrame(columns=cols).to_csv(
+                OUT / "report.csv", index=False, encoding="utf-8-sig")
+        else:
+            threats.to_csv(OUT / "report.csv",
+                           index=False, encoding="utf-8-sig")
+        print(f"{C.GRN}[i]{C.RESET} Отчёт CSV:  {OUT / 'report.csv'}")
+
+
+# ==========================================================
+# БЛОК Б. LOGGING + ARGPARSE
+# ==========================================================
+def setup_logging(level: str, log_file: Path) -> logging.Logger:
+    """Настраивает logging: файл + консоль (WARNING+)."""
+    log_file.parent.mkdir(parents=True, exist_ok=True)
+    lg = logging.getLogger("threat_monitor_hard")
+    lg.setLevel(getattr(logging, level))
+    lg.handlers.clear()
+
+    fmt = logging.Formatter(
+        "%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
+    fh = logging.FileHandler(log_file, encoding="utf-8")
+    fh.setLevel(getattr(logging, level))
+    fh.setFormatter(fmt)
+    lg.addHandler(fh)
+
+    ch = logging.StreamHandler(sys.stderr)
+    ch.setLevel(logging.WARNING)
+    ch.setFormatter(fmt)
+    lg.addHandler(ch)
+    return lg
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    """CLI-интерфейс усиленной версии."""
+    p = argparse.ArgumentParser(
+        prog="threat_monitor_hard",
+        description=("Усиленный мониторинг угроз (блоки А+Б). "
+                     "Запуск без --run открывает меню."),
+    )
+    p.add_argument("--logs", type=Path, default=None,
+                   help="Путь к JSON-логу EVE "
+                        "(если не указан — генерируется синтетика).")
+    p.add_argument("--inventory", type=Path,
+                   default=INV / "software.json",
+                   help="Путь к JSON-инвентарю ПО.")
+    p.add_argument("--mode", choices=["auto", "mock", "real"],
+                   default=None, help="Режим API.")
+    p.add_argument("--cvss-threshold", type=float, default=None,
+                   help="Порог CVSS (переопределяет config.json).")
+    p.add_argument("--format", choices=["json", "csv", "both"],
+                   default="both", help="Формат отчёта.")
+    p.add_argument("--no-email", action="store_true",
+                   help="Не отправлять email.")
+    p.add_argument("--no-vt", action="store_true",
+                   help="Отключить VirusTotal.")
+    p.add_argument("--no-vulners", action="store_true",
+                   help="Отключить Vulners.")
+    p.add_argument("--log-level", default="INFO",
+                   choices=["DEBUG", "INFO", "WARNING", "ERROR"],
+                   help="Уровень логирования.")
+    p.add_argument("--log-file", type=Path,
+                   default=BASE / "threat_monitor.log",
+                   help="Файл журнала.")
+    p.add_argument("--run", action="store_true",
+                   help="CLI-режим: выполнить конвейер и выйти.")
+    return p
+
+
+# ==========================================================
+# БЛОК А+Б. КОНВЕЙЕР
+# ==========================================================
+def run_pipeline_hard(
+    config: dict,
+    env: dict,
+    log_path: Path,
+    inv_path: Path,
+    use_notifier: bool = True,
+    report_formats: list[str] | None = None,
+) -> int:
+    """Конвейер: логи → API → корреляция → реагирование → отчёты."""
+    if report_formats is None:
+        report_formats = ["json", "csv"]
+
+    if not log_path.exists():
+        logger.error("Файл логов не найден: %s", log_path)
+        print(f"{C.RED}[!] Файл логов не найден: "
+              f"{log_path}{C.RESET}")
+        return 1
+
+    try:
+        df = load_events(log_path)
+    except Exception as e:
+        logger.error("Не удалось загрузить логи: %s", e)
+        print(f"{C.RED}[!] Не удалось загрузить логи: "
+              f"{e}{C.RESET}")
+        return 1
+
+    log_threats = analyze_logs(df)
+    logger.info("Угроз по логам: %d", len(log_threats))
+
+    inventory: list[dict] = []
+    if inv_path.exists():
+        try:
+            inventory = json.loads(
+                inv_path.read_text(encoding="utf-8"))
+        except Exception as e:
+            logger.warning("Не удалось загрузить инвентарь: %s", e)
+
+    try:
+        api_threats = analyze_api(log_threats, inventory,
+                                  config, env)
+    except Exception as e:
+        logger.error("Ошибка API: %s", e)
+        print(f"{C.YEL}[!] Ошибка API: {e} — "
+              f"продолжаем только с логами{C.RESET}")
+        api_threats = pd.DataFrame(columns=THREAT_COLUMNS)
+    logger.info("Угроз по API: %d", len(api_threats))
+
+    weights = config.get("risk_weights", RISK_WEIGHTS_DEFAULT)
+    threats = correlate_threats(log_threats, api_threats, weights)
+    logger.info("Всего угроз: %d", len(threats))
+
+    notifier = Notifier(config, env) if use_notifier else None
+    actions = respond_by_risk(threats, config, notifier)
+
+    export_reports_hard(threats, actions, config, report_formats)
+    plot_cvss_distribution(threats)
+    plot_risk_distribution(threats)
+
+    print(f"\n{C.GRN}{C.BOLD}[OK]{C.RESET} "
+          f"Артефакты в: {OUT}")
+    return 0
+
+
+def run_cli(args: argparse.Namespace) -> int:
+    """CLI-режим (argparse)."""
+    config = load_config()
+    env = load_env()
+
+    if args.mode:
+        config.setdefault("api", {})["mode"] = args.mode
+    if args.cvss_threshold is not None:
+        config["cvss_threshold"] = args.cvss_threshold
+    if args.no_vt:
+        config.setdefault("api", {})["virustotal_enabled"] = False
+    if args.no_vulners:
+        config.setdefault("api", {})["vulners_enabled"] = False
+
+    if args.logs:
+        log_path, inv_path = args.logs, args.inventory
+    else:
+        log_path = LOGS / "suricata_synthetic.json"
+        inv_path = args.inventory
+        generate_synthetic_eve(log_path)
+        generate_software_inventory(inv_path)
+
+    formats = (["json", "csv"] if args.format == "both"
+               else [args.format])
+
+    return run_pipeline_hard(
+        config=config, env=env,
+        log_path=log_path, inv_path=inv_path,
+        use_notifier=not args.no_email,
+        report_formats=formats,
+    )
+
+
+# ==========================================================
+# МЕНЮ (упрощённое)
+# ==========================================================
+def main_menu_hard() -> None:
+    """Интерактивное меню усиленной версии."""
+    while True:
+        config, env = load_config(), load_env()
+        _print_header("Threat Monitor HARD — Главное меню")
+        print(f"  {C.GRN}[1]{C.RESET}  "
+              f"▶  Запустить мониторинг (блоки А+Б)")
+        print(f"  {C.CYN}[2]{C.RESET}  "
+              f"⚙  Показать config.json")
+        print(f"  {C.CYN}[3]{C.RESET}  "
+              f"[K] Показать .env (маскированно)")
+        print(f"  {C.CYN}[4]{C.RESET}  "
+              f"[D] Открыть папку с отчётами")
+        print(f"  {C.DIM}[0]{C.RESET}  Выход")
+        print(f"{C.CYN}{'─' * 68}{C.RESET}")
+
+        c = _ask("Выбор: ", {"0", "1", "2", "3", "4"})
+        if c == "0":
+            print(f"{C.GRN}До встречи!{C.RESET}")
+            return
+
+        if c == "1":
+            src = _ask("Источник логов [1-синт, 2-свой]: ",
+                       {"1", "2"})
+            mode = _ask("Режим API [1-auto, 2-mock, 3-real]: ",
+                        {"1", "2", "3"})
+            config.setdefault("api", {})["mode"] = {
+                "1": "auto", "2": "mock", "3": "real"}[mode]
+            if src == "1":
+                log_path = LOGS / "suricata_synthetic.json"
+                inv_path = INV / "software.json"
+                generate_synthetic_eve(log_path)
+                generate_software_inventory(inv_path)
+            else:
+                log_path = Path(
+                    input("Путь к JSON-логу: ").strip())
+                inv_path = INV / "software.json"
+            run_pipeline_hard(config, env, log_path, inv_path)
+
+        elif c == "2":
+            _print_header("config.json")
+            print(json.dumps(config, ensure_ascii=False,
+                             indent=2))
+
+        elif c == "3":
+            _print_header(".env (маскированно)")
+            for k in ("VIRUSTOTAL_API_KEY", "VULNERS_API_KEY",
+                      "SMTP_HOST", "SMTP_PORT", "SMTP_USER",
+                      "SMTP_PASSWORD", "SMTP_FROM", "SMTP_TO"):
+                v = env.get(k, "")
+                if "PASSWORD" in k or "KEY" in k:
+                    v = _mask_secret(v)
+                print(f"  {k} = {v or 'не задан'}")
+
+        elif c == "4":
+            ensure_dirs()
+            try:
+                import os
+                if os.name == "nt":
+                    os.startfile(OUT)  # type: ignore[attr-defined]
+                else:
+                    print(f"Откройте вручную: {OUT}")
+            except Exception:
+                print(f"Откройте вручную: {OUT}")
+
+        input(f"\n{C.DIM}Нажмите Enter...{C.RESET}")
+
+
+def main() -> int:
+    """argparse + выбор режима: --run -> CLI, иначе меню."""
+    parser = build_arg_parser()
+    args = parser.parse_args()
+
+    _configure_windows_console()
+    ensure_dirs()
+    setup_logging(args.log_level, args.log_file)
+
+    if args.run:
+        return run_cli(args)
+
+    main_menu_hard()
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        print(f"\n{C.YEL}Прервано пользователем.{C.RESET}")
+        sys.exit(0)
