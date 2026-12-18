@@ -308,3 +308,394 @@ class TestRulesFromConfig:
         assert row["vt_malicious"] == 12
         assert row["risk_score"] > 0.0
         assert row["risk_level"] in ("low", "medium", "high", "critical")
+
+
+# ---------- реакции (mock / real / backends) ----------
+class TestReactions:
+    """Проверка reactions.dispatch_block: режимы, backend'ы, fallback."""
+
+    def _cfg(self, tmp_path, mode="mock", backend="none", **extra):
+        cfg = {
+            "reaction": {
+                "mode": mode,
+                "backend": backend,
+                "blocklist_path": str(tmp_path / "blocklist.csv"),
+                "api_url": extra.get("api_url", ""),
+                "iptables_chain": extra.get("iptables_chain", "INPUT"),
+            }
+        }
+        return cfg
+
+    def test_mock_writes_csv_only(self, tmp_path):
+        import reactions
+        cfg = self._cfg(tmp_path, mode="mock")
+        res = reactions.dispatch_block(
+            "192.168.1.42", "rule-x", "High", cfg
+        )
+        assert res["blocked"] is True
+        assert res["backend"] == "mock"
+        assert (tmp_path / "blocklist.csv").exists()
+        # В CSV есть запись.
+        import pandas as pd
+        df = pd.read_csv(tmp_path / "blocklist.csv")
+        assert "192.168.1.42" in df["ip"].astype(str).tolist()
+
+    def test_mock_dedup_on_second_call(self, tmp_path):
+        import reactions
+        cfg = self._cfg(tmp_path, mode="mock")
+        r1 = reactions.dispatch_block("10.0.0.5", "r", "High", cfg)
+        r2 = reactions.dispatch_block("10.0.0.5", "r", "High", cfg)
+        assert r1["blocked"] is True
+        assert r2["blocked"] is False
+        assert "уже" in r2["note"]
+
+    def test_real_backend_none_does_nothing(self, tmp_path):
+        import reactions
+        cfg = self._cfg(tmp_path, mode="real", backend="none")
+        res = reactions.dispatch_block("10.0.0.9", "r", "Critical", cfg)
+        assert res["blocked"] is False
+        assert res["backend"] == "none"
+        # CSV не создан — никаких действий не делали.
+        assert not (tmp_path / "blocklist.csv").exists()
+
+    def test_real_backend_api_ok(self, tmp_path, monkeypatch):
+        import reactions
+
+        class FakeResp:
+            status_code = 200
+            text = "ok"
+
+        called = {}
+
+        def fake_post(url, json=None, timeout=None):  # noqa: A002
+            called["url"] = url
+            called["json"] = json
+            return FakeResp()
+
+        monkeypatch.setattr(reactions.requests, "post", fake_post)
+
+        cfg = self._cfg(
+            tmp_path, mode="real", backend="api",
+            api_url="http://firewall.local/api/block",
+        )
+        res = reactions.dispatch_block(
+            "10.0.0.10", "rule-api", "High", cfg
+        )
+        assert res["blocked"] is True
+        assert res["backend"] == "api"
+        assert called["url"] == "http://firewall.local/api/block"
+        assert called["json"]["ip"] == "10.0.0.10"
+        # CSV тоже пополнен.
+        import pandas as pd
+        df = pd.read_csv(tmp_path / "blocklist.csv")
+        assert "10.0.0.10" in df["ip"].astype(str).tolist()
+
+    def test_real_backend_api_error_falls_back(self, tmp_path, monkeypatch):
+        import reactions
+        from requests import RequestException
+
+        def fake_post(url, json=None, timeout=None):  # noqa: A002
+            raise RequestException("connection refused")
+
+        monkeypatch.setattr(reactions.requests, "post", fake_post)
+
+        cfg = self._cfg(
+            tmp_path, mode="real", backend="api",
+            api_url="http://firewall.local/api/block",
+        )
+        res = reactions.dispatch_block(
+            "10.0.0.11", "rule-api", "High", cfg
+        )
+        # Fallback: blocked=True, но backend помечен "api->fallback".
+        assert res["blocked"] is True
+        assert res["backend"] == "api->fallback"
+        # CSV всё равно создан — чтобы сигнал не потерялся.
+        import pandas as pd
+        df = pd.read_csv(tmp_path / "blocklist.csv")
+        assert "10.0.0.11" in df["ip"].astype(str).tolist()
+
+    def test_real_backend_netsh_ok(self, tmp_path, monkeypatch):
+        import reactions
+
+        class FakeProc:
+            returncode = 0
+            stdout = "Ok."
+            stderr = ""
+
+        invoked = {}
+
+        def fake_run(cmd, **kwargs):
+            invoked["cmd"] = cmd
+            return FakeProc()
+
+        monkeypatch.setattr(reactions.subprocess, "run", fake_run)
+
+        cfg = self._cfg(tmp_path, mode="real", backend="netsh")
+        res = reactions.dispatch_block(
+            "10.0.0.20", "rule-netsh", "High", cfg
+        )
+        assert res["blocked"] is True
+        assert res["backend"] == "netsh"
+        # Проверяем, что в команде есть ключевые слова netsh.
+        joined = " ".join(invoked["cmd"])
+        assert "advfirewall" in joined
+        assert "remoteip=10.0.0.20" in joined
+
+    def test_real_backend_iptables_ok(self, tmp_path, monkeypatch):
+        import reactions
+
+        class FakeProc:
+            returncode = 0
+            stdout = ""
+            stderr = ""
+
+        invoked = {}
+
+        def fake_run(cmd, **kwargs):
+            invoked["cmd"] = cmd
+            return FakeProc()
+
+        monkeypatch.setattr(reactions.subprocess, "run", fake_run)
+
+        cfg = self._cfg(
+            tmp_path, mode="real", backend="iptables",
+            iptables_chain="FORWARD",
+        )
+        res = reactions.dispatch_block(
+            "10.0.0.30", "rule-ipt", "Critical", cfg
+        )
+        assert res["blocked"] is True
+        assert res["backend"] == "iptables"
+        assert invoked["cmd"][:4] == ["iptables", "-A", "FORWARD", "-s"]
+        assert "10.0.0.30" in invoked["cmd"]
+
+# ---------- уведомления (email / telegram / both / none) ----------
+class TestTelegramSummary:
+    """Проверка компактной сводки для Telegram."""
+
+    def test_empty_actions(self):
+        from notifier import build_telegram_summary
+        s = build_telegram_summary([])
+        assert "угроз нет" in s.lower()
+
+    def test_counts_by_level(self):
+        from notifier import build_telegram_summary
+        actions = [
+            {"risk_level": "critical", "indicator": "1.2.3.4",
+             "rule": "r1", "risk_score": 9.5},
+            {"risk_level": "critical", "indicator": "5.6.7.8",
+             "rule": "r2", "risk_score": 8.8},
+            {"risk_level": "high", "indicator": "9.9.9.9",
+             "rule": "r3", "risk_score": 7.0},
+            {"risk_level": "low", "indicator": "a.b.c",
+             "rule": "r4", "risk_score": 2.1},
+        ]
+        s = build_telegram_summary(actions)
+        assert "4 угроз" in s
+        assert "Критичных: 2" in s
+        assert "Высоких: 1" in s
+        assert "Низких: 1" in s
+        # Топ-3 по risk_score: 9.5, 8.8, 7.0.
+        assert "1.2.3.4" in s
+        assert "5.6.7.8" in s
+        assert "9.9.9.9" in s
+        # Самый низкий — не в топе.
+        assert "a.b.c" not in s
+
+    def test_falls_back_to_severity(self):
+        """Если нет risk_level (lite-скрипт), берётся severity."""
+        from notifier import build_telegram_summary
+        actions = [
+            {"severity": "High", "indicator": "1.1.1.1", "rule": "r"},
+            {"severity": "Critical", "indicator": "2.2.2.2", "rule": "r"},
+        ]
+        s = build_telegram_summary(actions)
+        assert "Критичных: 1" in s
+        assert "Высоких: 1" in s
+
+
+class TestSendTelegramMessage:
+    """Проверка низкоуровневого send_telegram_message."""
+
+    def test_no_token_returns_false(self):
+        from notifier import send_telegram_message
+        ok, note = send_telegram_message("", "12345", "hi")
+        assert ok is False
+        assert "TELEGRAM_BOT_TOKEN" in note
+
+    def test_ok_response(self, monkeypatch):
+        import notifier
+        from notifier import send_telegram_message
+
+        captured = {}
+
+        class FakeResp:
+            status_code = 200
+            text = '{"ok": true, "result": {...}}'
+
+            @staticmethod
+            def json():
+                return {"ok": True, "result": {"message_id": 1}}
+
+        def fake_post(url, json=None, timeout=None):  # noqa: A002
+            assert json is not None
+            captured["url"] = url
+            captured["json"] = json
+            return FakeResp()
+    
+        monkeypatch.setattr(notifier.requests, "post", fake_post)
+
+        ok, note = send_telegram_message(
+            "TOKEN123", "999", "test text"
+        )
+        assert ok is True
+        assert note == "ok"
+        assert captured["url"] == (
+            "https://api.telegram.org/botTOKEN123/sendMessage"
+        )
+        assert captured["json"]["chat_id"] == "999"
+        assert captured["json"]["text"] == "test text"
+
+    def test_http_error_returns_false(self, monkeypatch):
+        import notifier
+        from notifier import send_telegram_message
+
+        class FakeResp:
+            status_code = 401
+            text = '{"ok": false, "description": "Unauthorized"}'
+
+            @staticmethod
+            def json():
+                return {"ok": False, "description": "Unauthorized"}
+
+        monkeypatch.setattr(
+            notifier.requests, "post",
+            lambda *a, **kw: FakeResp(),
+        )
+        ok, note = send_telegram_message("BAD", "1", "hi")
+        assert ok is False
+        assert "401" in note
+
+    def test_network_error_returns_false(self, monkeypatch):
+        import notifier
+        from notifier import send_telegram_message
+        from requests import RequestException
+
+        def boom(*a, **kw):
+            raise RequestException("no route to host")
+
+        monkeypatch.setattr(notifier.requests, "post", boom)
+        ok, note = send_telegram_message("T", "1", "hi")
+        assert ok is False
+        assert "сетевая ошибка" in note.lower() or "RequestException" in note
+
+    def test_long_message_truncated(self, monkeypatch):
+        import notifier
+        from notifier import send_telegram_message
+
+        captured = {}
+
+        class FakeResp:
+            status_code = 200
+            text = ""
+
+            @staticmethod
+            def json():
+                return {"ok": True}
+
+        def fake_post(url, json=None, timeout=None):  # noqa: A002
+            assert json is not None  # send_telegram_message всегда передаёт dict
+            captured["len"] = len(json["text"])
+            return FakeResp()
+    
+        monkeypatch.setattr(notifier.requests, "post", fake_post)
+
+        long_text = "x" * 10_000
+        ok, _ = send_telegram_message("T", "1", long_text)
+        assert ok is True
+        # Текст усечён до <= TELEGRAM_MAX_LEN (4096).
+        assert captured["len"] <= 4096
+
+
+class TestNotifierChannels:
+    """Проверка Notifier: выбор канала и fallback при ошибках."""
+
+    def _cfg(self, channel: str) -> dict:
+        return {
+            "notifications": {"channel": channel},
+            "smtp": {"enabled": False},
+        }
+
+    def test_channel_none_does_nothing(self, monkeypatch):
+        """При channel=none каналы не вызываются вообще."""
+        from notifier import Notifier
+
+        called = {"email": 0, "telegram": 0}
+
+        def fake_email(self, actions):
+            called["email"] += 1
+
+        def fake_tg(self, actions):
+            called["telegram"] += 1
+
+        monkeypatch.setattr(Notifier, "_email", fake_email)
+        monkeypatch.setattr(Notifier, "_telegram", fake_tg)
+
+        n = Notifier(self._cfg("none"), env={})
+        n.notify([{"severity": "High", "indicator": "1.2.3.4",
+                   "indicator_type": "ip", "rule": "r",
+                   "action": "notified"}])
+        assert called["email"] == 0
+        assert called["telegram"] == 0
+
+    def test_channel_telegram_only(self, monkeypatch):
+        from notifier import Notifier
+
+        called = {"email": 0, "telegram": 0}
+        monkeypatch.setattr(
+            Notifier, "_email",
+            lambda self, a: called.__setitem__("email", called["email"] + 1),
+        )
+        monkeypatch.setattr(
+            Notifier, "_telegram",
+            lambda self, a: called.__setitem__(
+                "telegram", called["telegram"] + 1),
+        )
+
+        n = Notifier(self._cfg("telegram"), env={})
+        n.notify([{"severity": "High", "indicator": "1.2.3.4",
+                   "indicator_type": "ip", "rule": "r",
+                   "action": "notified"}])
+        assert called["email"] == 0
+        assert called["telegram"] == 1
+
+    def test_channel_both(self, monkeypatch):
+        from notifier import Notifier
+
+        called = {"email": 0, "telegram": 0}
+        monkeypatch.setattr(
+            Notifier, "_email",
+            lambda self, a: called.__setitem__("email", called["email"] + 1),
+        )
+        monkeypatch.setattr(
+            Notifier, "_telegram",
+            lambda self, a: called.__setitem__(
+                "telegram", called["telegram"] + 1),
+        )
+
+        n = Notifier(self._cfg("both"), env={})
+        n.notify([{"severity": "High", "indicator": "1.2.3.4",
+                   "indicator_type": "ip", "rule": "r",
+                   "action": "notified"}])
+        assert called["email"] == 1
+        assert called["telegram"] == 1
+
+    def test_telegram_no_settings_does_not_crash(self, monkeypatch):
+        """Нет токена/chat_id → warning, но не падение."""
+        from notifier import Notifier
+
+        n = Notifier(self._cfg("telegram"), env={})
+        # Просто не должно бросать исключение:
+        n._telegram([{"severity": "High", "indicator": "1.2.3.4",
+                      "indicator_type": "ip", "rule": "r",
+                      "action": "notified"}])

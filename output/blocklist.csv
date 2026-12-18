@@ -28,3 +28,136 @@ beacon.evil-domain.com,Frequent queries to rare domain,High,2026-12-15T19:42:18+
 192.168.1.26,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-15T19:42:18+00:00
 192.168.1.19,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-15T19:42:18+00:00
 192.168.1.50,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-15T19:42:18+00:00
+q9scfp9vx6kp3orspykyk8ri4omaub7rxyjgoz7ito59bjo1fkr.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+7jxd37bu73e8izhkt13jpntcbdfh8w112iv124b7nir.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+plroyio2mknlz0wk54ywwyi7retpeisksjeh.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+cevsjhcr2onuqy5r335jhxnucr4kjpq33kj1axhnntdq3j78.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+74i5ms450wvyot85j26qi9e2l56ievt6.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+9fr65j8j7m4n3uo4zux17nqg7t4ulude1sjm3vqwgzeaen4i4qadiz.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+9a9mrwk43eokyum3x6ty1z8ao99fvfu00xbczxsbnw5.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+r3bs6mactzoeaqfbz5hsw4sfj5u897tbkh3z.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+uztaahhi49jiiduaaidh2v69lxsymk.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+ohma4kjpkfgp3i43tnc6g80do44gl8n39f6zi9qbhrvn7wh8n1htrgkl6sdr.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+pntanz2rk7ug8zdrxe7duxajkiqpn5yhpm30hgrghk7u1yj3jm6kj1n64v.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+dv88sm1hv0f67s8un0k4nmgnbowca3rhen744cn6um0ca4h25mkcp.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+1w0m7zaz4pmmpeg0o8afsln1d51ro1hygxr2.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+4mwqru3in5xot7mfkj4h2dc2ffvgd1.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+md59czqox00vhvyyb1q1yqh9m9orsbspywacnfut4t7qviikvggvtn.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:14:44+00:00
+192.168.1.46,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T19:14:44+00:00
+192.168.1.40,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-17T19:14:44+00:00
+192.168.1.41,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T19:14:44+00:00
+192.168.1.48,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T19:14:44+00:00
+yt4euzdn9rps0ov3u56p8xeau3f13y2i0sma668t86x.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+d9h830gltacxgnfd8h9nptegxnkqw0eucasxi641.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+nkf6uusnv02h2kge3v848d7z2rc1dp9xg.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+qqal1h9dmcgjjdl332yhwzukp4sggbasshghpyc4m9q4e.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+yqjih3hbyn8gi8wouruo349y29nq9pjdpq2rc7y5kh8ngd.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+l4iswfu2vb8a3dd3jc0dkhba7zxewax9r63fc3ttgdyo9r7hzw1m.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+yrphz420fcxudt5c2fbm39i1p9extwd2bm2k2ikxt95yj2r65ggi.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+ei8k4vqp8jt15uolgc0lbot2sybrkcdw16lnqq8dsyty0122zf8ee.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+at5niscd2h34ohv8ncy1j09zvkxut51snua8t9qf60enn5j3hfxmyubolp.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+bynjw9a0687hgrhh47laqmc01q5o0xwfqafxlp32hbujbclq3r.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+dt6y5a61abbzjynu2uvq6yjue36vdr6duofqu1g4oc7lsu8.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+t9c2zfvzlh9dn16a584d6vf9irfofh30hir2pq5psu46tsx4.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+wzfb9ys7zgb4q3jbbafqxvcs3bwb2hkzj0muu0j120q09fmwa1r00nvjskhw.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+15qfrz94qnv8akrkhp2ld4ys6u0ezybzzomtn3q6.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+l86rdaxdb2r1lrkrfb3edojgicdz7b1.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:24:51+00:00
+192.168.1.35,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-17T19:24:51+00:00
+192.168.1.39,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T19:24:51+00:00
+192.168.1.18,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-17T19:24:51+00:00
+192.168.1.44,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T19:24:51+00:00
+wkl1meebpbu9z1p8bdg21o5r04x8brin98k64z1y4qm2rh9dpuf.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+w9eqezd3aweqibwcrxx79q5xt8hzyi82md65km7.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+ck1mvhymvn1j60xmunvtwbqjmb8uunkav7yovxp19fx.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+g7olqxbx8tismac9qd3qikr0wxnl1qgs9w.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+n9y8ge2w7hkfn8samgxsqori1wtgq9fmoiknsaaxar3zxuaktj4g6rfe1le.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+337o9g97txjpnwxkx16rb0e0jwp26t.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+eknhi2duq2ma3gui0rlbget1opahof9e7.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+5xf4supab1v82e5vbnuqe7nzvnc63dbilqv.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+l5sve562307szlfn5oh4zp2tmx2cysn3uuix4kif42.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+k4y7fy3k7iwsr9pauhfx5fpoe9tkjy5.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+3bb9qs55wtl7s6mgvgpiug5ys3nbokr8at07tu4r.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+8ago8qyh7rpszudircsfh9va3jjljmm9wwo31xsdhkbw8zw1hph9l7.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+kr3rrhc175s31nuzcj88tglhcw5tx98crzrkdvkk5h67df.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+oifa9o9p0ywahyd0f1fk5mzmpcs6wrhyu89saxflywa47k09.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+vn2l0fepw61kq46ajt2t842mii51rz9.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:29:06+00:00
+192.168.1.49,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-17T19:29:06+00:00
+192.168.1.20,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-17T19:29:06+00:00
+192.168.1.34,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T19:29:06+00:00
+192.168.1.12,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T19:29:06+00:00
+192.168.1.14,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T19:29:06+00:00
+192.168.1.33,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-17T19:29:06+00:00
+m2obyf1blu4z6fzdnsomps892d7iiff5invigyrr83br.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+3ep5h25v79s8sq7meswlyjm9rqv1sdavnhgt0.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+pypcdjgfhgwzd82wfyxrkr6iqa1rmc9bnzgu0socgegodph8hj.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+ew4zs1pxr9101ylbm2rkmgobnbc5mqeyg0k8u.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+8o7arnl6x6fsclnc2ahv4hqqnueump8y81a8r6vto8.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+n42ylctodpbxaub7bz9ox7c61gnovw99rwvzkkq8wzmrb.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+cwpm7gxl9q0z7ueilqm67tnp579py9cvie9p52xafm.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+u8i6k364qmvzrmirsegl1grxu3lclu354qz181qti.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+d3b8229gu4j72v1vmullxlktcalk8lt.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+r5qk5cewppece5i74g1lca6i9yu8b48o5njf9utltnk71z446mde.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+iaazkpnnq2ij4r4pb03getj7k5se4krii7ql8452p9pf3ko3nbqdex3drme.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+zl3g4qgbytw59cofa9jrimwu1l1m4y76014tzyfa2czmdp5jtqbbw5hn6p8h.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+4u01l6pill90atz0ourvngdq2cl03hjge528fx0h8rr5.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+t0j4986spvwz6wigw5sicqrc145ephrjlgqwwx0cf1gqgv.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+jdj6ifs85r07geyy0kmps8dnd7pspuljgq2wykilcjia9885kogv6c8wb.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:37:48+00:00
+192.168.1.37,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-17T19:37:48+00:00
+192.168.1.21,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-17T19:37:48+00:00
+192.168.1.10,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-17T19:37:48+00:00
+openssl:1.0.1@WIN-SRV-01,CVE-2014-0160,High,2026-12-17T19:37:48+00:00
+apache_http_server:2.4.49@WIN-SRV-02,CVE-2021-41773,Critical,2026-12-17T19:37:48+00:00
+openssh:7.2@WIN-SRV-03,CVE-2016-6210,Medium,2026-12-17T19:37:48+00:00
+bash:4.2@LIN-SRV-04,CVE-2014-6271,Critical,2026-12-17T19:37:48+00:00
+ft2dakhb6vqe6go12wegzyjyxk6akpprlz.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+ktggxgpglqsjbh9a5f948p6ijbfyhst5jqhw55.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+lo62padzvya25nbvuslm21ghqqe5ito8dh9pv8him8qer81l8pcohvl4m8jk.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+o85zp8xpgrleu9u92ylkgic3ke0mts4dn429dxzp8mg39sl.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+yatijr1oc9v44y68gealowz02g98w9kwo3wbh7z6t.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+jod2vd4uwcz2yg1s3m74i09c66z1rnzsshm503m5zltdg4o.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+xen9zm3lge80xnq88jyhtybrzowoo5u8ybec.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+v6gyuw738hke46d779sek7a9yh7iedjfrlg62rx83n.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+n5vxzp1gyktgr7vycn62bkujnuklivkwcu.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+234sf356tus8o3qh4yhu2t55966cf0y7euetnne1qqkpwvrtbhql.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+b89ht6gs5l6lzvuzom7qfdrlatxil3zyxmwv6gbej.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+bjhzragiqorcc037qha3ovy2gg941rn654.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+hjw4qlar6dyfax78dpj3852nt1i9rdcfbv016r58ln0wko6auv0blp68.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+64811au6fcokeoaw65nlu7pci695vdwxyoxsm.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+0m4rebufssvnapyycg35mf0402x45m1vyf2m8wyke8unoqwd.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:56:55+00:00
+192.168.1.24,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T19:56:55+00:00
+192.168.1.36,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-17T19:56:55+00:00
+192.168.1.31,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,2026-12-17T19:56:55+00:00
+hluxjca7ycmemfgz80k3ft6hkqmkkdyo7k2pxsyz8l7vgu19cpk2f2luk7.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+js5i37xp3zqv3m22d6yt2dz93111lvjl4i9fx31apra2olqu0cqzo.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+a40c2h4zqxqhhb9hw24o2cs8t6v7z5.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+zutido1e77x5qr68uwv8ubnsnnw4untb12yjz2r2k6rgf6ybrkt4823zuan.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+d7n94fqb4ddycjgfricfzqojvkjqvuso7qbs7os5s.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+wejo8f6dtu0c2td5nf8j9o15sz2ghriijprr.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+uwucenn3nag94l751jvc1sqccosv3oljnqae655ptrmklop.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+yvc3nu6sray45gt0ssar7mawgdeuuvwyh9roccawfauvh9sl4rpvsun.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+udoenzqe9idc9dfpi0yasxwfkr5isvaqv3vk3yo.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+toy4a5mh2tve4k7535n4szn5vitkhf4ig9oceyg7h.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+ewfakhrt5syzdy4hru1ybtqoy6iw5l1pobykfn98z6hg4tmpvwl7inc.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+lvxowjiaf32ue91ejhcsoqzkqfuw30tes7xurz.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+1xk5818kx931m4xvq22te9d9ch5mexrfud4mdwxe8ugcqvsny128pn.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+qqqkg203uaf6h9xar2jc2kur7cg8us9r05nrxwtm2bd2m586lfq9iait.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+z7vg302w6s7ww0lbfyz8bzp6eyqmowbdw4yuavkvbyry63ckoifqwa.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T19:59:39+00:00
+192.168.1.11,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T19:59:39+00:00
+192.168.1.29,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T19:59:39+00:00
+n2lhlg4qubvxjrpzodnx8h89ea547i4j44i6efvc0zaql23dpymfjhfor.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+mlw4fv0h9h39vnjewbc95e9s89zzjnaqei32j0ld.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+2wbg8q30qx5r3smrc55wckhom0pld6uzygmah.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+gyhcexez3wf4ar8tt02scuij7xd3ull3yoldre39s10vqd205xzwmxwno.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+4upf9p9xzn3asjfx508ol920o4fivs.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+5xvqqrab5kkqe7vw3czx4xikurdsrcz3pwgqrulql98.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+6i23mraapojxfvasv7a67dyy1xpj3cbgu95np14leoyod34c.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+o3yl8prq3bnpppymgsmsho3wftuupr7o295tb72o4nvqnnu61qc.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+dv6jslnwan6llmvwux0mjtdw2spi0y5kklazec404q4.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+8zhowc0sn3k9cja9rfra16wq7zj42112di.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+4p2668uxjlu7grnim5hg2enq7rj2so38atujgyaqucsv91.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+4n5kzer7bj2yo6smv4lnfqq7yk2m4zla7p2qpl5p0hesxzmchzsg0um1qlgw.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+bfopq9qcs4szycikmfeqes18m2arr62trzmd2r8o9n51a5f.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+exk6nayrdl1wq4f9bigsufjhb7bkxd8bup56yci2qs8.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+dq2jsjd0dgfewgtqiyrpg5uoa34jkeila.malicious-c2.net,High-entropy label (DGA),High,2026-12-17T20:01:32+00:00
+192.168.1.45,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T20:01:32+00:00
+192.168.1.43,EXPLOIT Remote Windows Win32k elevation attempt,High,2026-12-17T20:01:32+00:00

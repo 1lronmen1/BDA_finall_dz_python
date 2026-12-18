@@ -3,3 +3,4 @@ pandas>=2.0
 matplotlib>=3.7
 seaborn>=0.13
 vulners>=4.2
+pytest>=7.4

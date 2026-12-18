@@ -1,572 +1,8 @@
 [
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.33",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.14",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.16",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d5463.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.47",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d6063.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.22",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d6063.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.47",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.39",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "google.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.40",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d2067.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.33",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.49",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "office365.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.21",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.23",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "google.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.41",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.31",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.16",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d5463.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.25",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "google.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.33",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.11",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.45",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.43",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "google.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.46",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.29",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.32",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "github.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.31",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.44",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.27",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.22",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d6517.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.17",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.50",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.45",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "github.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.12",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "windowsupdate.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.32",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.14",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.33",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "github.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.18",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d6517.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.12",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "google.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.21",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.34",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.36",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d6063.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.22",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d6063.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.20",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "google.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.46",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "google.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.39",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.39",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.43",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "windowsupdate.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.47",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.13",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d2067.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.45",
+    "src_ip": "192.168.1.10",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
@@ -576,57 +12,45 @@
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.14",
+    "src_ip": "192.168.1.45",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "d5463.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.50",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d8335.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.27",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "windowsupdate.com",
+      "rrname": "office365.com",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.38",
+    "src_ip": "192.168.1.49",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rrname": "1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.42",
+    "src_ip": "192.168.1.19",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "microsoft.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.10",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
@@ -636,393 +60,177 @@
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.49",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.45",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.44",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "google.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.21",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.45",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d6517.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.37",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d6517.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.35",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.15",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "d2067.data.exfil.ru",
-      "rrtype": "TXT"
+      "rrname": "uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net",
+      "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.30",
+    "src_ip": "192.168.1.45",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "d6063.data.exfil.ru",
+      "rrname": "3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.47",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d1316.data.exfil.ru",
       "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.50",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rrname": "3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.32",
+    "src_ip": "192.168.1.22",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rrname": "igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.19",
+    "src_ip": "192.168.1.21",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rrname": "n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.13",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.10",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.33",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "d2067.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.27",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
+      "rrname": "n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.27",
+    "src_ip": "192.168.1.41",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "rrname": "35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.14",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "github.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.31",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.14",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.20",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rrname": "google.com",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.34",
+    "src_ip": "192.168.1.20",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "rrname": "zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.47",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d5463.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.39",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "office365.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.40",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d2067.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.16",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "office365.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.31",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "d2067.data.exfil.ru",
+      "rrname": "p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.49",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d5646.data.exfil.ru",
       "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.47",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d6063.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.14",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "lfuqyoo20yzew4tk9ahpx800uf8pqs5fi1zv0ltggywh.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.11",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.32",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.26",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.44",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "fezbd92qt84bueq676yk6n0smgevue8xilmmswccqdcwlbyg4t3ailkoxhay.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.36",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.13",
+    "src_ip": "192.168.1.40",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
@@ -1032,213 +240,477 @@
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.27",
+    "src_ip": "192.168.1.21",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.22",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d5463.data.exfil.ru",
+      "rrname": "d1316.data.exfil.ru",
       "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.29",
+    "src_ip": "192.168.1.34",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "d2067.data.exfil.ru",
+      "rrname": "d5646.data.exfil.ru",
       "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.12",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.37",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.39",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "github.com",
+      "rrname": "zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.26",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rrname": "1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.41",
+    "src_ip": "192.168.1.21",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "gcicrga6ywt5fdle5uzkz2kj6q1qttarvkgvvc0ap4vaq.malicious-c2.net",
+      "rrname": "windowsupdate.com",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.43",
+    "src_ip": "192.168.1.22",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rrname": "igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.17",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "github.com",
+      "rrname": "n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.35",
+    "src_ip": "192.168.1.31",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rrname": "d4793.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.23",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d5646.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.43",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.26",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d5646.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.30",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.40",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.13",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "microsoft.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.20",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.18",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d4793.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.31",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.12",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
-      "rrtype": "A"
+      "rrname": "d1617.data.exfil.ru",
+      "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.19",
+    "src_ip": "192.168.1.21",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
+      "rrname": "35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.33",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.15",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.29",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.45",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d4888.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.20",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.20",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "mgtcak8q8qui5cha5f6wscn86bliquyy0nvvrri5llojr.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.29",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d1617.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.49",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.35",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.16",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "microsoft.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.16",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d1617.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.38",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.41",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d1316.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.32",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "google.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.13",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.16",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.44",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.41",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.37",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.10",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d6517.data.exfil.ru",
+      "rrname": "d4888.data.exfil.ru",
       "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.27",
+    "src_ip": "192.168.1.26",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
-      "rrtype": "A"
+      "rrname": "d4888.data.exfil.ru",
+      "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.27",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.28",
+    "src_ip": "192.168.1.17",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
@@ -1248,405 +720,333 @@
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.11",
+    "src_ip": "192.168.1.31",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rrname": "35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.47",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.12",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.21",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "k886l841hhml7t5pd71pipp6ysuc7qlo7k1xa.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.36",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d2067.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.35",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "microsoft.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.17",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.10",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.30",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.36",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "microsoft.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.12",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.13",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d5463.data.exfil.ru",
+      "rrname": "d4793.data.exfil.ru",
       "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.23",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rrname": "github.com",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.21",
+    "src_ip": "192.168.1.22",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "v5m7xbi4wgqrmf4fc05oj6yqkp6b5twg5u580n.malicious-c2.net",
+      "rrname": "office365.com",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.29",
+    "src_ip": "192.168.1.23",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rrname": "d1617.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.19",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.34",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.43",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "office365.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.19",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.34",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d1316.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.31",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.26",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.35",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "office365.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.40",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "d2067.data.exfil.ru",
+      "rrname": "d1617.data.exfil.ru",
       "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.44",
+    "src_ip": "192.168.1.31",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "jhfvi1mlv6cgm4fns62b7kguk3jdyalx0h2lq5m8sfw1qmekcc5.malicious-c2.net",
+      "rrname": "uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.17",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.18",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.13",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d1617.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.43",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "office365.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.36",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "google.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.49",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d1316.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.20",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.24",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rrname": "office365.com",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.25",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.39",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.48",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "rcaq73lugch6rzb2w212kw5eyk6txjqoxjlek1048n9q7bb8le.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.36",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.21",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
+      "rrname": "github.com",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.16",
+    "src_ip": "192.168.1.22",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "d6517.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.36",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rrname": "6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.44",
+    "src_ip": "192.168.1.19",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "d8335.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.29",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
+      "rrname": "35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.15",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "m7usq6eei4av5wc3sbya75d8ymesctefvwymq1965igp9qfd587iewrf1h9t.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.27",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "zqt50o9ikmnt0rtxa9zubitoc764ruooqcuvqoipkuwtr41rvf7mk76.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.25",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "pdsxj3fzn4494syflbzdjfct3us3hzeauf0prmg5t5pi64v.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.11",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "mgra4wkk8qmnkqzy3pql7g5e8z7a9a1mehkgy.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.45",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "d2067.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.34",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.13",
+    "src_ip": "192.168.1.26",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
@@ -1656,31 +1056,259 @@
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.17",
+    "src_ip": "192.168.1.18",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "ks4s4u89w0oxnucqahttesjyf7iaeb1sahicqqbf9ofv7rl.malicious-c2.net",
+      "rrname": "microsoft.com",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.39",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d4793.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.37",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "github.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.33",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "microsoft.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.46",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.35",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "mgtcak8q8qui5cha5f6wscn86bliquyy0nvvrri5llojr.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.31",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "google.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.28",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.24",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d4793.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.43",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.34",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.36",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.12",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rrname": "uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d5646.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.16",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.37",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "microsoft.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.17",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "google.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.14",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.29",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.25",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.28",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.29",
     "dest_ip": "8.8.8.8",
@@ -1692,81 +1320,309 @@
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.34",
+    "src_ip": "192.168.1.24",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "office365.com",
+      "rrname": "igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.18",
+    "src_ip": "192.168.1.19",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "7gty8q189i1rzmsfk5zai6cequegslyxmasv4go8lbdoznl8gm2jmd.malicious-c2.net",
+      "rrname": "9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.44",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.29",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
+      "rrname": "d4793.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.28",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "windowsupdate.com",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.16",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.15",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.30",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "d2067.data.exfil.ru",
+      "rrname": "c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.40",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d1316.data.exfil.ru",
       "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.49",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "microsoft.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.38",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.38",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.19",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d4793.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.49",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d5646.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.19",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.34",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d5646.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.22",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d4793.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
     "src_ip": "192.168.1.46",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "d2067.data.exfil.ru",
-      "rrtype": "TXT"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.18",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "google.com",
+      "rrname": "cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.50",
+    "src_ip": "192.168.1.47",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.37",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "windowsupdate.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.30",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d4793.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.47",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d4888.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.32",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.27",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.21",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.48",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
@@ -1776,442 +1632,322 @@
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.31",
+    "src_ip": "192.168.1.15",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "kfh4daq5kt2w4ba1r9yztmaar038hwrwika8g5scdnj6myntvh.malicious-c2.net",
+      "rrname": "3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net",
       "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.33",
+    "src_ip": "192.168.1.12",
     "dest_ip": "8.8.8.8",
     "proto": "UDP",
     "dns": {
       "type": "query",
-      "rrname": "e5944fx6vudx9472frb7kf7zfeawh19dppok1i4a1ivxda09h3z209igcec3.malicious-c2.net",
-      "rrtype": "A"
+      "rrname": "d4793.data.exfil.ru",
+      "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "dns",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "8.8.8.8",
-    "proto": "UDP",
-    "dns": {
-      "type": "query",
-      "rrname": "beacon.evil-domain.com",
-      "rrtype": "A"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.23",
-    "dest_ip": "215.60.129.177",
-    "proto": "TCP",
-    "alert": {
-      "signature": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
     "src_ip": "192.168.1.50",
-    "dest_ip": "91.111.254.99",
-    "proto": "TCP",
-    "alert": {
-      "signature": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
-      "severity": 2,
-      "category": "Potentially Bad Traffic"
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net",
+      "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.27",
-    "dest_ip": "108.63.148.125",
-    "proto": "TCP",
-    "alert": {
-      "signature": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
     "src_ip": "192.168.1.28",
-    "dest_ip": "84.93.148.38",
-    "proto": "TCP",
-    "alert": {
-      "signature": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
-      "severity": 2,
-      "category": "Potentially Bad Traffic"
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "github.com",
+      "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.41",
-    "dest_ip": "145.237.245.75",
-    "proto": "TCP",
-    "alert": {
-      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
-      "severity": 2,
-      "category": "Potentially Bad Traffic"
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.43",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net",
+      "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.25",
-    "dest_ip": "35.137.19.204",
-    "proto": "TCP",
-    "alert": {
-      "signature": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "95.82.6.254",
-    "proto": "TCP",
-    "alert": {
-      "signature": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
-      "severity": 2,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.36",
-    "dest_ip": "4.40.114.176",
-    "proto": "TCP",
-    "alert": {
-      "signature": "ET POLICY Suspicious User-Agent",
-      "severity": 3,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.28",
-    "dest_ip": "142.66.153.157",
-    "proto": "TCP",
-    "alert": {
-      "signature": "EXPLOIT Remote Windows Win32k elevation attempt",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.42",
-    "dest_ip": "68.239.179.180",
-    "proto": "TCP",
-    "alert": {
-      "signature": "EXPLOIT Remote Windows Win32k elevation attempt",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.46",
-    "dest_ip": "105.252.244.10",
-    "proto": "TCP",
-    "alert": {
-      "signature": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
-      "severity": 2,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.23",
-    "dest_ip": "131.86.176.171",
-    "proto": "TCP",
-    "alert": {
-      "signature": "EXPLOIT Remote Windows Win32k elevation attempt",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
     "src_ip": "192.168.1.47",
-    "dest_ip": "201.88.208.249",
-    "proto": "TCP",
-    "alert": {
-      "signature": "EXPLOIT Remote Windows Win32k elevation attempt",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net",
+      "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.28",
-    "dest_ip": "140.8.114.96",
-    "proto": "TCP",
-    "alert": {
-      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
-      "severity": 2,
-      "category": "Potentially Bad Traffic"
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.35",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net",
+      "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.16",
-    "dest_ip": "22.67.238.128",
-    "proto": "TCP",
-    "alert": {
-      "signature": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.39",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net",
+      "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.22",
-    "dest_ip": "77.82.213.91",
-    "proto": "TCP",
-    "alert": {
-      "signature": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
-      "severity": 2,
-      "category": "Potentially Bad Traffic"
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.18",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d1617.data.exfil.ru",
+      "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.13",
-    "dest_ip": "61.162.29.146",
-    "proto": "TCP",
-    "alert": {
-      "signature": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.43",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net",
+      "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.28",
-    "dest_ip": "88.80.187.110",
-    "proto": "TCP",
-    "alert": {
-      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
-      "severity": 2,
-      "category": "Potentially Bad Traffic"
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.12",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d1617.data.exfil.ru",
+      "rrtype": "TXT"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.32",
-    "dest_ip": "187.230.171.21",
-    "proto": "TCP",
-    "alert": {
-      "signature": "EXPLOIT Remote Windows Win32k elevation attempt",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.30",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net",
+      "rrtype": "A"
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.10",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "d1316.data.exfil.ru",
+      "rrtype": "TXT"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.45",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "windowsupdate.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "dns",
+    "src_ip": "192.168.1.42",
+    "dest_ip": "8.8.8.8",
+    "proto": "UDP",
+    "dns": {
+      "type": "query",
+      "rrname": "beacon.evil-domain.com",
+      "rrtype": "A"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "alert",
     "src_ip": "192.168.1.38",
-    "dest_ip": "177.42.154.3",
-    "proto": "TCP",
-    "alert": {
-      "signature": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.26",
-    "dest_ip": "112.139.3.80",
-    "proto": "TCP",
-    "alert": {
-      "signature": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.19",
-    "dest_ip": "119.233.188.105",
-    "proto": "TCP",
-    "alert": {
-      "signature": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
-      "severity": 1,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.26",
-    "dest_ip": "196.209.153.241",
+    "dest_ip": "218.65.110.165",
     "proto": "TCP",
     "alert": {
       "signature": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
@@ -2220,58 +1956,10 @@
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "alert",
-    "src_ip": "192.168.1.13",
-    "dest_ip": "25.146.80.234",
-    "proto": "TCP",
-    "alert": {
-      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
-      "severity": 2,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.35",
-    "dest_ip": "4.207.0.243",
-    "proto": "TCP",
-    "alert": {
-      "signature": "ET POLICY Suspicious User-Agent",
-      "severity": 3,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.22",
-    "dest_ip": "88.20.28.200",
-    "proto": "TCP",
-    "alert": {
-      "signature": "ET POLICY Suspicious User-Agent",
-      "severity": 3,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.49",
-    "dest_ip": "84.210.96.173",
-    "proto": "TCP",
-    "alert": {
-      "signature": "ET POLICY Suspicious User-Agent",
-      "severity": 3,
-      "category": "Potentially Bad Traffic"
-    }
-  },
-  {
-    "timestamp": "2026-12-15T19:41:54+00:00",
-    "event_type": "alert",
-    "src_ip": "192.168.1.12",
-    "dest_ip": "33.111.96.56",
+    "src_ip": "192.168.1.46",
+    "dest_ip": "89.33.220.146",
     "proto": "TCP",
     "alert": {
       "signature": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
@@ -2280,10 +1968,10 @@
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "alert",
-    "src_ip": "192.168.1.50",
-    "dest_ip": "202.85.241.143",
+    "src_ip": "192.168.1.23",
+    "dest_ip": "42.219.219.230",
     "proto": "TCP",
     "alert": {
       "signature": "EXPLOIT Remote Windows Win32k elevation attempt",
@@ -2292,14 +1980,326 @@
     }
   },
   {
-    "timestamp": "2026-12-15T19:41:54+00:00",
+    "timestamp": "2026-12-17T20:02:49+00:00",
     "event_type": "alert",
-    "src_ip": "192.168.1.27",
-    "dest_ip": "176.204.77.162",
+    "src_ip": "192.168.1.34",
+    "dest_ip": "60.42.130.76",
+    "proto": "TCP",
+    "alert": {
+      "signature": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": 1,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.12",
+    "dest_ip": "157.216.62.119",
+    "proto": "TCP",
+    "alert": {
+      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.30",
+    "dest_ip": "145.170.56.193",
+    "proto": "TCP",
+    "alert": {
+      "signature": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": 1,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.31",
+    "dest_ip": "213.65.144.3",
+    "proto": "TCP",
+    "alert": {
+      "signature": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": 1,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.33",
+    "dest_ip": "208.216.234.234",
+    "proto": "TCP",
+    "alert": {
+      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.25",
+    "dest_ip": "139.193.137.163",
+    "proto": "TCP",
+    "alert": {
+      "signature": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.36",
+    "dest_ip": "133.8.76.111",
+    "proto": "TCP",
+    "alert": {
+      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.28",
+    "dest_ip": "180.205.2.149",
+    "proto": "TCP",
+    "alert": {
+      "signature": "ET POLICY Suspicious User-Agent",
+      "severity": 3,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.10",
+    "dest_ip": "192.27.53.209",
+    "proto": "TCP",
+    "alert": {
+      "signature": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.46",
+    "dest_ip": "41.13.15.94",
+    "proto": "TCP",
+    "alert": {
+      "signature": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": 1,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.34",
+    "dest_ip": "157.3.159.108",
+    "proto": "TCP",
+    "alert": {
+      "signature": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.13",
+    "dest_ip": "167.211.214.146",
+    "proto": "TCP",
+    "alert": {
+      "signature": "ET POLICY Suspicious User-Agent",
+      "severity": 3,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.22",
+    "dest_ip": "205.107.9.31",
+    "proto": "TCP",
+    "alert": {
+      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.28",
+    "dest_ip": "126.126.67.111",
+    "proto": "TCP",
+    "alert": {
+      "signature": "ET POLICY Suspicious User-Agent",
+      "severity": 3,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.24",
+    "dest_ip": "179.225.71.111",
+    "proto": "TCP",
+    "alert": {
+      "signature": "EXPLOIT Remote Windows Win32k elevation attempt",
+      "severity": 1,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.14",
+    "dest_ip": "136.183.122.56",
+    "proto": "TCP",
+    "alert": {
+      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.26",
+    "dest_ip": "150.58.5.117",
+    "proto": "TCP",
+    "alert": {
+      "signature": "ET POLICY Suspicious User-Agent",
+      "severity": 3,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.10",
+    "dest_ip": "85.20.49.35",
+    "proto": "TCP",
+    "alert": {
+      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.21",
+    "dest_ip": "219.108.229.53",
+    "proto": "TCP",
+    "alert": {
+      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.39",
+    "dest_ip": "134.242.22.77",
     "proto": "TCP",
     "alert": {
       "signature": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
       "severity": 1,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.43",
+    "dest_ip": "22.188.59.204",
+    "proto": "TCP",
+    "alert": {
+      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.23",
+    "dest_ip": "52.109.223.65",
+    "proto": "TCP",
+    "alert": {
+      "signature": "ET POLICY Suspicious User-Agent",
+      "severity": 3,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.20",
+    "dest_ip": "63.247.243.153",
+    "proto": "TCP",
+    "alert": {
+      "signature": "MALWARE-CNC Win.Trojan.Jadtre outbound connection",
+      "severity": 1,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.32",
+    "dest_ip": "150.212.236.158",
+    "proto": "TCP",
+    "alert": {
+      "signature": "INDICATOR-COMPROMISE Suspicious inbound to MySQL",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.20",
+    "dest_ip": "204.122.144.29",
+    "proto": "TCP",
+    "alert": {
+      "signature": "NETBIOS DCERPC NCACN-IP-TCP interfaces BO",
+      "severity": 2,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.14",
+    "dest_ip": "17.252.219.185",
+    "proto": "TCP",
+    "alert": {
+      "signature": "ET POLICY Suspicious User-Agent",
+      "severity": 3,
+      "category": "Potentially Bad Traffic"
+    }
+  },
+  {
+    "timestamp": "2026-12-17T20:02:49+00:00",
+    "event_type": "alert",
+    "src_ip": "192.168.1.19",
+    "dest_ip": "140.121.79.41",
+    "proto": "TCP",
+    "alert": {
+      "signature": "ET POLICY Suspicious User-Agent",
+      "severity": 3,
       "category": "Potentially Bad Traffic"
     }
   }

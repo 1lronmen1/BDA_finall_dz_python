@@ -1,133 +1,121 @@
-# Автоматизированный мониторинг и реагирование на угрозы
+# Threat Monitor — автоматизированный мониторинг и реагирование на угрозы
 
-Скрипт `threat_monitor.py` для домашнего задания: конвейер «сбор данных → анализ → реагирование → отчёты». Источники — синтетические Suricata EVE-логи, VirusTotal API и Vulners API. По результатам анализа формируются отчёты (`.json` + `.csv`) и график распределения CVSS-баллов (`.png`).
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Status](https://img.shields.io/badge/status-учебный--проект-orange)]()
 
-## Информация о работе
+> **Конвейер «сбор → анализ → реагирование → отчёт» для мониторинга угроз.**
+> Источники: синтетические Suricata EVE-логи, VirusTotal API, Vulners API.
+> На выходе — `report.json` / `report.csv`, графики CVSS и распределения по уровням риска (`.png`), журнал реакций `blocklist.csv`.
+
+## Информация о проекте
 
 | Поле | Значение |
 | --- | --- |
 | **Автор** | Байстрюченко Д.А. |
-| **Группа** | МКБ261 |
-| **Тема занятия** | Итоговое домашнее задание |
-| **Номер домашнего задания** | - |
-| **Дата выполнения** | 15.12.2026 |
-| **Операционная система** | Windows 10 LTSC |
-| **Язык программирования** | Python 3.13 |
-| **Среда разработки** | VSCode |
-
----
+| **Группа / организация** | МКБ261 |
+| **Язык** | Python 3.13 (совместимо с 3.8+) |
+| **ОС** | Windows 10 LTSC |
+| **IDE** | VSCode |
+| **Дата** | 18.12.2026 |
 
 ## Содержание
 
 - [Возможности](#возможности)
+- [Стек технологий](#стек-технологий)
 - [Структура проекта](#структура-проекта)
-- [Требования](#требования)
+- [Требования и окружение](#требования-и-окружение)
 - [Установка](#установка)
 - [Настройка](#настройка)
 - [Запуск](#запуск)
-- [Правила детекции](#правила-детекции)
-- [Результаты работы](#результаты-работы)
-- [Соответствие заданию](#соответствие-заданию)
+- [Примеры работы](#примеры-работы)
+- [Данные](#данные)
+- [Результаты](#результаты)
+- [Задание повышенной сложности](#задание-повышенной-сложности)
 - [Возможные проблемы](#возможные-проблемы)
-
----
+- [Дисклеймер](#дисклеймер)
+- [Лицензия](#лицензия)
 
 ## Возможности
 
-Скрипт `threat_monitor.py` реализует полный конвейер мониторинга угроз:
+- **Три источника данных:** синтетические Suricata EVE-логи, VirusTotal API, Vulners API.
+- **Анализ:** DNS-эвристики (DGA, длинные домены, TOS-подобные), beaconing (`Frequent queries to rare domain`), классификация alert'ов Suricata, разбор CVSS-метрик Vulners (`cvelist_metrics=True`).
+- **Реагирование:** два режима — `mock` (CSV + лог) и `real` (backend'ы `netsh` / `iptables` / `api` / `none`).
+- **Уведомления:** каналы `email` / `telegram` / `both` / `none`.
+- **Отчёты:** `output/report.json`, `output/report.csv`, `output/blocklist.csv`.
+- **Графики:** `output/cvss_distribution.png`, `output/risk_distribution.png` (+ fallback `top5_indicators.png`).
+- **Интерактивное меню** (lite) и **CLI через argparse** (hard).
+- **Настраиваемые правила и веса** — всё в `config.json`.
+- **Устойчивость к сбоям API:** режим `auto` (real → mock при ошибке), кэширование ответов, fallback в mock-фикстуры.
 
-1. **Сбор данных из трёх источников:**
-   - синтетические Suricata EVE-логи (`data/logs/suricata_synthetic.json`);
-   - **VirusTotal API** — проверка IP и доменов (`ip_addresses` / `domains`), извлечение `last_analysis_stats`;
-   - **Vulners API** — поиск уязвимостей по инвентарю ПО с обогащением метрик через `cvelist_metrics=True`.
+## Стек технологий
 
-2. **Анализ логов:**
-   - 6 эвристик DNS: DGA, длинные домены, глубокие поддомены, подозрительные TLD, OOB/C2, TXT;
-   - частотный анализ `(src, query)` для детекции beaconing (`Frequent queries to rare domain`);
-   - разбор `alert`-событий Suricata с маппингом severity.
-
-3. **Анализ API:**
-   - VirusTotal: классификация по числу детекций в `Critical / High / Medium`;
-   - Vulners: извлечение CVSS из 4 источников (`cvelistMetrics`, `cvss`, `cvss3`, `cvss2`), фильтрация по `cvss_threshold`.
-
-4. **Реагирование:**
-   - имитация блокировки IP: цветной ANSI-баннер + запись в `output/blocklist.csv`;
-   - блокировка доменов (DNS-имена) — запись в тот же CSV без баннера;
-   - уведомления в консоль и на **email** (SMTP, `SMTP_SSL` для 465, STARTTLS для 587, fallback в консоль);
-   - **рекомендации по устранению** для каждой категории угрозы.
-
-5. **Отчёты и визуализация:**
-   - `output/report.json` — `summary`, `threats`, `actions`;
-   - `output/report.csv` — плоская таблица (UTF-8-SIG для Excel);
-   - `output/cvss_distribution.png` — гистограмма CVSS (пороги 7.0 / 9.0); fallback — `top5_indicators.png`.
-
-6. **Интерактивное меню:**
-   - запуск конвейера (`[1]`);
-   - настройки анализа в `config.json` (`[2]`);
-   - управление API-ключами в `.env` (`[3]`);
-   - настройка SMTP и тестовое письмо (`[4]`);
-   - открытие папки с отчётами (`[5]`);
-   - выход (`[0]`).
-
-7. **Устойчивость к сбоям API:**
-   - режимы `auto` / `mock` / `real`;
-   - при недоступности сервиса (timeout, 4xx, 429, error 900, Cloudflare) — автоматический fallback на локальные фикстуры из `data/api_mock/`.
-
----
+| Назначение | Инструмент |
+| --- | --- |
+| Анализ данных | `pandas` |
+| HTTP-запросы к API | `requests` |
+| Визуализация | `matplotlib`, `seaborn` |
+| Vulnerabilities API | `vulners` (SDK v4, `audit.software`) |
+| Сериализация | `json` (stdlib) |
+| CLI / логирование | `argparse`, `logging` (stdlib) |
+| Тесты | `pytest` |
 
 ## Структура проекта
 
 ```
 .
-├── threat_monitor.py                # основной скрипт (единый модуль)
-├── config.json                      # пороги, режимы API, SMTP (без секретов)
-├── .env                             # API-ключи и SMTP (НЕ коммитится)
-├── .env.example                     # шаблон без секретов
-├── .gitignore                       # .env, .venv/, __pycache__/
+├── siem_soar_lite.py             # базовый скрипт: меню, конвейер, отчёты, графики
+├── siem_soar_hard.py             # усиленный: корреляция, risk_score, argparse, logging
+├── rules.py                      # настраиваемые правила детекции и формулы risk-score
+├── reactions.py                  # реакции: mock / real + backend'ы netsh/iptables/api/none
+├── notifier.py                   # уведомления: email + telegram + выбор канала
+├── test_siem_soar.py             # автотесты (pytest)
+├── config.json                   # пороги, веса риска, реакции, каналы уведомлений
+├── .env.example                  # шаблон секретов (в .gitignore — реальный .env)
+├── .gitignore
 ├── requirements.txt
 ├── README.md
 ├── data/
-│   ├── logs/suricata_synthetic.json # EVE-логи (генерируются)
-│   ├── inventory/software.json      # инвентарь ПО (генерируется)
+│   ├── logs/suricata_synthetic.json   # EVE-логи (генерируются при запуске)
+│   ├── inventory/software.json        # инвентарь ПО (генерируется)
 │   └── api_mock/
-│       ├── vt_responses.json        # mock для VirusTotal
-│       └── vulners_responses.json   # mock для Vulners
+│       ├── vt_responses.json          # mock для VirusTotal
+│       └── vulners_responses.json     # mock для Vulners
 └── output/
     ├── report.json
     ├── report.csv
     ├── blocklist.csv
-    └── cvss_distribution.png
+    ├── cvss_distribution.png
+    └── risk_distribution.png
 ```
 
----
+## Требования и окружение
 
-## Требования
-
-- **Python** 3.8+
-- **Библиотеки:** `requests`, `pandas`, `matplotlib`, `seaborn`, `vulners`
-
----
+- **Python** 3.8+ (проверено на 3.13)
+- **Библиотеки:** `requests`, `pandas`, `matplotlib`, `seaborn`, `vulners`, `pytest`
+- **ОС:** Windows 10/11 (проверено); на Linux/macOS также работает — backend `iptables` доступен только на Linux.
 
 ## Установка
 
-```powershell
+```bash
 python -m venv .venv
+# Windows
 .\.venv\Scripts\Activate.ps1
-pip install requests pandas matplotlib seaborn vulners
+# Linux / macOS
+source .venv/bin/activate
+
+pip install -r requirements.txt
 ```
 
 Для корректного отображения кириллицы на графиках используется шрифт `Segoe UI` (fallback — `Arial`, `DejaVu Sans`), задан в `plt.rcParams`.
-
-На Windows автоматически включается UTF-8 в консоли (`chcp 65001`) и ANSI-цвета, чтобы эмодзи и подсветка отображались корректно.
-
----
 
 ## Настройка
 
 Скопируйте шаблон и заполните секреты:
 
-```powershell
-copy .env.example .env
+```bash
+copy .env.example .env      # Windows
+cp .env.example .env        # Linux / macOS
 ```
 
 `.env`:
@@ -144,182 +132,254 @@ SMTP_USER=your_account@yandex.ru
 SMTP_PASSWORD=app-password          # пароль приложения, не обычный пароль
 SMTP_FROM=your_account@yandex.ru
 SMTP_TO=recipient@example.com
+
+# Telegram Bot (создаётся у @BotFather)
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
 ```
 
-Все остальные параметры (`cvss_threshold`, `api.mode`, `max_lookups`, `timeout`, `high_severity_blocks`) редактируются из меню `[2] Настройки анализа` и сохраняются в `config.json`.
+Все пороги, веса и режимы — в `config.json`:
 
-### Значения по умолчанию в `config.json`
-
-```json
-{
-  "cvss_threshold": 1.0,
-  "high_severity_blocks": true,
-  "api": {
-    "mode": "auto",
-    "virustotal_enabled": true,
-    "vulners_enabled": true,
-    "timeout": 15,
-    "max_lookups": 10
-  },
-  "smtp": { "enabled": false }
-}
-```
-
----
+- `cvss_threshold`, `high_severity_blocks`;
+- `rules.dns.*`, `rules.virustotal.*`, `rules.suricata_alert_severity_map`;
+- `api.mode` (`auto` / `mock` / `real`), `api.max_lookups`, `api.timeout`, `api.vulners_delay_sec`;
+- `risk_weights`, `risk_level_thresholds`;
+- `reaction.mode` (`mock` / `real`), `reaction.backend` (`netsh` / `iptables` / `api` / `none`), `reaction.api_url`, `reaction.iptables_chain`;
+- `notifications.channel` (`email` / `telegram` / `both` / `none`).
 
 ## Запуск
 
-```powershell
-python threat_monitor.py
+### Базовый скрипт (интерактивное меню)
+
+```bash
+python siem_soar_lite.py
 ```
 
 Главное меню:
 
 ```
-════════════════════════════════════════════════════════════════════
-  Threat Monitor — Главное меню
-════════════════════════════════════════════════════════════════════
   [1]  ▶  Запустить мониторинг (полный конвейер)
   [2]  ⚙  Настройки анализа (config.json)
   [3]  [K] API-ключи (.env)
-  [4]  ✉  Настройки почты (.env)
+  [4]  ✉  Уведомления: email / telegram
   [5]  [D] Открыть папку с отчётами
   [0]  Выход
 ```
 
-После выбора `[1]` предлагается указать:
+После `[1]` предлагается выбрать источник логов (генерировать синтетику / свой EVE-JSON) и режим API (`auto` / `mock` / `real`).
 
-- **Источник логов**: `1` — сгенерировать синтетику / `2` — свой EVE-подобный JSON.
-- **Режим API**: `1 auto` (real → mock при ошибке), `2 mock`, `3 real`.
+### Усиленный скрипт (CLI через argparse)
 
-### Режимы API
+```bash
+# Демонстрационный прогон на синтетике с mock-API
+python siem_soar_hard.py --run --mode mock --no-email
 
-| Режим | Поведение |
+# Свои параметры
+python siem_soar_hard.py --run \
+    --logs data/logs/suricata_synthetic.json \
+    --cvss-threshold 4.0 \
+    --format json \
+    --no-email --no-vt
+
+# Интерактивное меню
+python siem_soar_hard.py
+```
+
+Основные флаги:
+
+| Флаг | Назначение |
 | --- | --- |
-| `auto` | Реальный запрос; при ошибке (timeout, 4xx, 429, error 900) — mock-фикстура. **Рекомендуется.** |
-| `mock` | Только локальные фикстуры из `data/api_mock/`. Мгновенно, работает без сети и ключей. |
-| `real` | Только реальные вызовы; при ошибке — пустой результат. |
+| `--logs PATH` | путь к EVE-JSON (если не указан — сгенерировать синтетику) |
+| `--inventory PATH` | путь к инвентарю ПО (по умолчанию `data/inventory/software.json`) |
+| `--mode {auto,mock,real}` | режим API (переопределяет `config.json`) |
+| `--cvss-threshold N` | порог CVSS (переопределяет `config.json`) |
+| `--format {json,csv,both}` | формат отчёта |
+| `--no-email` | не отправлять уведомления |
+| `--no-vt` / `--no-vulners` | отключить соответствующий API |
+| `--log-level {DEBUG,INFO,WARNING,ERROR}` | уровень `logging` |
+| `--log-file PATH` | файл журнала (по умолчанию `threat_monitor.log`) |
+| `--run` | CLI-режим (без него открывается меню) |
 
----
+### Автотесты
 
-## Правила детекции
+```bash
+pytest -v
+```
 
-### Suricata (логи)
+## Примеры работы
 
-| Правило | Условие | Критичность |
-| --- | --- | --- |
-| High-entropy label (DGA) | первый лейбл > 12 симв., энтропия Шеннона > 3.5 | High |
-| Long domain name | длина > 40 | Medium |
-| Deep subdomain | ≥ 5 точек в имени | Medium |
-| Suspicious TLD | `.ru`, `.cn`, `.tk`, `.top`, `.xyz`, `.zip`, `.click`, … | Medium |
-| OOB / C2 service | `dnslog`, `burpcollab`, `ngrok`, `interactsh`, `canarytokens`, `ceye` | High |
-| Unusual TXT query | `qtype=TXT` и длина > 25 | Medium |
-| **Frequent queries to rare domain** | `(src, query)` ≥ 5 раз, при этом уникальных `src` для домена ≤ 3 | High |
+**Базовый прогон (lite, mock):**
 
-Последнее правило реализует классический C2-beaconing.
+```
+[1/5] Загрузка логов...
+[2/5] Анализ логов...
+  Угроз по логам: 254
+[3/5] Анализ через API...
+  [VT] к проверке: 3 индикаторов (лимит 10)
+  [mock] mock-режим: задержка Vulners (6.0 с) пропущена
+  Угроз по API: 38
+[4/5] Реагирование...
+[i] Реакция: mode=mock, backend=none
+[NOTIFY] Событий для реагирования: 147
+  [High] domain=beacon.evil-domain.com
+      правило: Frequent queries to rare domain
+      → рекомендация: Изолировать хост; проверить процессы на C2-активность
+[5/5] Отчёты и график...
+[i] График сохранён: output/cvss_distribution.png
+[OK] Готово. Артефакты в: output
+```
 
-### VirusTotal
-
-| Условие `last_analysis_stats` | Критичность |
-| --- | --- |
-| `malicious ≥ 10` | Critical |
-| `malicious ≥ 3` | High |
-| `malicious + suspicious ≥ 1` | Medium |
-| иначе | не флагуется |
-
-### Vulners
-
-| Условие | Критичность |
-| --- | --- |
-| `cvss ≥ 9.0` | Critical |
-| `7.0 ≤ cvss < 9.0` | High |
-| `4.0 ≤ cvss < 7.0` | Medium |
-| `cvss_threshold ≤ cvss < 4.0` | Low |
-
-Порог `cvss_threshold` задаётся в `config.json` (по умолчанию `1.0`).
-
----
-
-## Результаты работы
-
-Скрипт выводит в консоль:
-
-1. Количество загруженных логов и угроз по каждому источнику.
-2. Прогресс API-запросов (`[1/3] VT -> ...`, `Vulners SDK OK (...)`).
-3. **Цветной баннер** `[!] БЛОКИРОВКА IP-АДРЕСА` для каждого нового IP.
-4. Список сработок с **рекомендациями** по устранению.
-5. Сводку «Заблокировано новых IP/DNS-имён: N».
-6. Подтверждение отправки email.
-
-### Артефакты в `output/`
-
-| Файл | Содержимое |
-| --- | --- |
-| `report.json` | `summary` (агрегаты) + `threats` + `actions` |
-| `report.csv` | плоская таблица угроз (UTF-8-SIG, открывается в Excel) |
-| `blocklist.csv` | журнал заблокированных IP и доменов (с дедупликацией) |
-| `cvss_distribution.png` | гистограмма CVSS-баллов (n уязвимостей) |
-
-### Пример баннера блокировки
+**Баннер блокировки IP (lite, mock):**
 
 ```
 ████████████████████████████████████████████████████████████████████
   [!]  БЛОКИРОВКА IP-АДРЕСА  [!]
 ████████████████████████████████████████████████████████████████████
-  IP-адрес:     <ip>
-  Правило:      <rule>
+  IP-адрес:     192.168.1.42
+  Правило:      MALWARE-CNC Win.Trojan.Jadtre outbound connection
   Важность:     High
-  CVSS:         7.5
   Действие:     Добавлен в blocklist.csv
   Рекомендация: Заблокировать исходящее соединение; запустить антивирусное сканирование
 ████████████████████████████████████████████████████████████████████
 ```
 
----
+**Графики:**
 
-## Соответствие заданию
+![Распределение CVSS](output/cvss_distribution.png)
 
-| Пункт задания | Реализация |
+![Распределение по уровням риска](output/risk_distribution.png)
+
+## Данные
+
+| Источник | Описание | Где взять |
+| --- | --- | --- |
+| `data/logs/suricata_synthetic.json` | EVE-подобный JSON (dns + alert), ~190 событий | генерируется автоматически (`generate_synthetic_eve`) |
+| `data/inventory/software.json` | инвентарь ПО (openssl, apache, openssh, bash) | генерируется автоматически (`generate_software_inventory`) |
+| `data/api_mock/vt_responses.json` | mock-ответы VirusTotal | фикстура, лежит в репозитории |
+| `data/api_mock/vulners_responses.json` | mock-ответы Vulners (46 CVE с CVSS) | фикстура, лежит в репозитории |
+| **VirusTotal API** | реальный API (при наличии ключа и доступности) | <https://www.virustotal.com/gui/my-apikey> |
+| **Vulners API** | реальный API (`audit.software`) | <https://vulners.com/userinfo> |
+
+Если реальные API недоступны (сеть / лимит / кредиты) — в режиме `auto` подставляются mock-фикстуры.
+
+## Результаты
+
+После прогона в `output/`:
+
+| Файл | Содержимое |
 | --- | --- |
-| **Этап 1.** Источник — VirusTotal API | `virustotal_lookup()` — `ip_addresses` / `domains` |
-| **Этап 1.** Источник — Vulners API | `vulners_search()` — `audit.software(cvelist_metrics=True)` |
-| **Этап 1.** Источник — логи Suricata | `generate_synthetic_eve()` + `load_events()` |
-| **Этап 1.** Минимум 2 из 3 источников | все 3 (логи + VT + Vulners) |
-| **Этап 2.** Анализ CVSS | `analyze_api()` + `_parse_vulners_vulns()` + фильтр `cvss < threshold` |
-| **Этап 2.** Подозрительные IP / частые DNS | `classify_dns_query()` + `add_dns_frequency_rule()` + разбор `alert` |
-| **Этап 2.** Pandas / json / requests | используются все три |
-| **Этап 3.** Сообщение о найденной угрозе | `[NOTIFY]` в консоль + email (SMTP) |
-| **Этап 3.** Имитация блокировки IP | `print_block_banner()` + запись в `blocklist.csv` |
-| **Этап 3.** Уведомления в email | `Notifier._email()`, fallback в консоль при ошибке SMTP |
-| **Этап 4.** Отчёт `.json` / `.csv` | `export_reports()` → `report.json` + `report.csv` |
-| **Этап 4.** График `.png` | `plot_cvss_distribution()` → `cvss_distribution.png` (fallback — `top5_indicators.png`) |
-| **Без реальных вирусов** | только синтетика + запросы к API по IoC |
-| **Имитация действий** | блокировка = print + CSV; mock-фикстуры при недоступности API |
+| `report.json` | `summary` (агрегаты) + `threats` + `actions` |
+| `report.csv` | плоская таблица угроз (UTF-8-SIG, для Excel) |
+| `blocklist.csv` | журнал «заблокированных» IP/доменов (дедупликация) |
+| `cvss_distribution.png` | гистограмма CVSS-баллов (пороги 7.0 / 9.0) |
+| `risk_distribution.png` | распределение угроз по уровням риска (только hard) |
+| `top5_indicators.png` | fallback, если CVSS-данных нет |
 
----
+Также в hard-режиме создаётся журнал `threat_monitor.log`.
+
+## Задание повышенной сложности
+
+Выполнены **оба блока** — А и Б. Реализация: `siem_soar_hard.py` (усиленный скрипт), плюс общие модули `rules.py`, `reactions.py`, `notifier.py`. Базовый `siem_soar_lite.py` остаётся рабочим.
+
+### Блок А. Корреляция данных и оценка уровня риска
+
+**Корреляция источников.** `correlate_threats()` объединяет сработки из логов Suricata и ответов VirusTotal / Vulners по общему признаку — `indicator` (IP / домен / строка «product:version@host»). Для каждого indicator подтягиваются:
+
+- `freq_in_logs` — сколько раз indicator встретился в логах;
+- `vt_malicious` — число malicious-детекций VirusTotal из ответа по этому indicator.
+
+**Формула risk score** (`rules.calculate_risk_score`):
+
+```
+risk_score = 0.70 · CVSS
+           + 0.20 · (min(VT, 20) / 20) · 10
+           + 0.10 · (min(freq, 10) / 10) · 10
+```
+
+где `CVSS ∈ [0, 10]`, `VT` — число malicious-детекций VirusTotal, `freq` — число вхождений indicator в логах. Итог ограничен `[0, 10]`, округляется до 2 знаков.
+
+Веса (`risk_weights`) и пороги (`risk_level_thresholds`) хранятся в `config.json` и могут быть переопределены без правки кода.
+
+**Уровни риска:**
+
+| Уровень | `risk_score` |
+| --- | --- |
+| `critical` | ≥ 8.5 |
+| `high` | 6.5 – 8.49 |
+| `medium` | 4.0 – 6.49 |
+| `low` | < 4.0 |
+
+**Реагирование по уровням** (`respond_by_risk`):
+
+| Уровень | Действие |
+| --- | --- |
+| `critical` | Блокировка IP (через `reactions.dispatch_block` — mock/real + backend) + email/telegram-уведомление |
+| `high` | Уведомление |
+| `medium` | Уведомление |
+| `low` | Только запись в журнал (`logging`) |
+
+**Отчёт и график.** В `report.json` / `report.csv` для каждой угрозы добавлены поля `freq_in_logs`, `vt_malicious`, `risk_score`, `risk_level`. Строится график `output/risk_distribution.png` (цвета по уровням, подписи `N (P%)`, средний `risk_score` в подзаголовке).
+
+### Блок Б. Надёжность и качество кода
+
+- **Секреты вне кода.** Ключи API и SMTP/Telegram — в `.env` (в репозитории только `.env.example`); пороги и режимы — в `config.json`. `.env` в `.gitignore`.
+- **CLI через argparse.** Флаги описаны в разделе [Запуск](#запуск).
+- **Обработка ошибок без падений.**
+  - Отсутствие/повреждение файла логов → лог + сообщение + `exit code 1`.
+  - Ошибка API (timeout, 4xx, 429, error 900, Cloudflare) → лог + предупреждение + продолжение работы с доступными источниками (в `mode=auto` — через mock).
+  - Ошибка backend'а реакции → warning в лог + fallback в `blocklist.csv`.
+  - Ошибка Telegram/email → warning + fallback в консоль.
+- **Журналирование.** `logging` (файл `threat_monitor.log` + stderr для `WARNING`/`ERROR`).
+- **Автотесты.** `test_siem_soar.py` (pytest) — **49 тестов**, покрывают:
+  - чистые правила (`severity_from_cvss`, `classify_dns_query`, `classify_suricata_alert`, `classify_virustotal`);
+  - config-driven поведение (`risk_weights`, `risk_level_thresholds`, пороги правил);
+  - `correlate_threats` (корреляция и обогащение);
+  - `reactions.dispatch_block` (mock, real-backend'ы, fallback);
+  - `notifier` (формат Telegram-сводки, отправка с monkeypatch, обрезка, `channel=none`);
+  - все проходят без сети.
+
+### Команды для запуска и тестов
+
+```bash
+# Установка
+pip install -r requirements.txt
+
+# Усиленный конвейер (CLI, mock)
+python siem_soar_hard.py --run --mode mock --no-email
+
+# С параметрами
+python siem_soar_hard.py --run --cvss-threshold 4.0 --format json
+
+# Интерактивное меню
+python siem_soar_hard.py
+
+# Автотесты
+pytest -v
+
+# Базовая версия
+python siem_soar_lite.py
+```
 
 ## Возможные проблемы
 
-**`ModuleNotFoundError: No module named 'vulners'`** — выполните `pip install vulners`.
+| Симптом | Решение |
+| --- | --- |
+| `ModuleNotFoundError: No module named 'vulners'` | `pip install vulners` |
+| `ModuleNotFoundError: No module named 'pytest'` | `pip install pytest` |
+| VT: `ReadTimeout` / `curl: (35) Recv failure` | TLS к `virustotal.com` рвётся на сетевом уровне; в `auto` сработает mock. Для реальных запросов нужен VPN/прокси |
+| Vulners: `Not enough credits (errorCode 900)` | Исчерпан пул кредитов; в `auto` сработает mock. Сброс — 1-го числа месяца, либо докупить |
+| Vulners: `APIStatusError` (429 / rate limit) | Превышена частота запросов; пауза задана `api.vulners_delay_sec`, можно сократить инвентарь |
+| Пустая гистограмма (`n=0`) | Нет CVSS-данных: проверьте `cvelist_metrics=True` в `vulners_search`; либо запустите в `mock` с заполненным `data/api_mock/vulners_responses.json` |
+| `blocklist.csv` пустой при повторных запусках | IP уже были заблокированы ранее. `Remove-Item output\blocklist.csv` и перезапуск |
+| Кракозябры `�` в меню | Запускайте из Windows Terminal или замените эмодзи на ASCII (`[K]`, `[D]`, `[!]`) |
+| Ошибка Telegram `chat not found` | Проверьте `TELEGRAM_CHAT_ID`; сначала отправьте боту `/start` |
+| SMTP: `bad credentials` | Yandex требует «пароль приложения», не обычный пароль |
 
-**VirusTotal падает с `ReadTimeout` / `curl: (35) Recv failure`** — TLS-сессия к `virustotal.com` обрывается на сетевом уровне. В режиме `auto` скрипт автоматически использует mock. Для реальных запросов нужен VPN/прокси.
+## Дисклеймер
 
-**Vulners: `Not enough credits (errorCode 900)`** — исчерпан пул кредитов бесплатного тарифа. В режиме `auto` срабатывает mock. Сброс — 1-го числа месяца, либо докупить кредиты.
-
-**Vulners: `APIStatusError` (rate limit)** — превышена частота запросов. В `analyze_api` стоит пауза 6 секунд; сократите инвентарь в `data/inventory/software.json`.
-
-**Vulners: `BadRequestError`** — параметр `fields` содержит недопустимые поля. Не передавайте `fields` вручную; используйте `cvelist_metrics=True`.
-
-**Кракозябры `�` в меню** — эмодзи не поддерживаются шрифтом консоли. Замените на ASCII-обозначения (`[K]`, `[D]`, `[!]`), либо запускайте из Windows Terminal.
-
-**Пустая гистограмма (`n=0`)** — в колонке `cvss` нет непустых значений. Проверьте, что `cvelist_metrics=True` в вызове SDK; либо запустите в режиме `mock` с заполненным `data/api_mock/vulners_responses.json`.
-
-**`blocklist.csv` пустой при повторных запусках** — IP уже были заблокированы ранее. Удалите файл и перезапустите: `Remove-Item output\blocklist.csv`.
-
-**`Файл не найден: ...`** — проверьте путь; для пункта `2` меню источник должен существовать на диске.
-
----
+> Проект создан в **учебных целях** в рамках курса по Python (задание «Автоматизированный мониторинг и реагирование на угрозы»).
+> Инструменты анализа логов могут использоваться только на **собственных или легально полученных данных**. Автор не несёт ответственности за применение кода вне учебного контекста.
 
 ## Лицензия
 
-Код создан в учебных целях в рамках домашнего задания.
+Код распространяется под лицензией MIT (учебная работа).
