@@ -699,3 +699,56 @@ class TestNotifierChannels:
         n._telegram([{"severity": "High", "indicator": "1.2.3.4",
                       "indicator_type": "ip", "rule": "r",
                       "action": "notified"}])
+
+# ---------- load_events: JSON-массив и JSON Lines ----------
+class TestLoadEvents:
+    """Проверка load_events: оба формата + пропуск битых строк."""
+
+    def test_json_array(self, tmp_path):
+        from siem_soar_lite import load_events
+        p = tmp_path / "arr.json"
+        p.write_text(
+            '[{"event_type":"dns","src_ip":"1.1.1.1"},'
+            ' {"event_type":"alert","src_ip":"2.2.2.2"}]',
+            encoding="utf-8",
+        )
+        df = load_events(p)
+        assert len(df) == 2
+        assert set(df["event_type"]) == {"dns", "alert"}
+
+    def test_json_lines_suricata_eve(self, tmp_path):
+        """Стандартный формат Suricata eve.json (JSON Lines)."""
+        from siem_soar_lite import load_events
+        p = tmp_path / "eve.json"
+        p.write_text(
+            '{"event_type":"dns","dns":{"rrname":"a.test"}}\n'
+            '{"event_type":"alert","alert":{"signature":"X"}}\n'
+            '{"event_type":"flow"}\n',
+            encoding="utf-8",
+        )
+        df = load_events(p)
+        assert len(df) == 3
+        assert "dns.rrname" in df.columns
+        assert df.loc[df["event_type"] == "dns",
+                      "dns.rrname"].iloc[0] == "a.test"
+
+    def test_jsonl_skips_broken_line(self, tmp_path):
+        """Одна битая строка не роняет разбор всего файла."""
+        from siem_soar_lite import load_events
+        p = tmp_path / "mixed.jsonl"
+        p.write_text(
+            '{"event_type":"dns"}\n'
+            '{not-json-at-all\n'
+            '{"event_type":"alert"}\n',
+            encoding="utf-8",
+        )
+        df = load_events(p)
+        # 2 валидные строки, 1 пропущена.
+        assert len(df) == 2
+
+    def test_empty_file(self, tmp_path):
+        from siem_soar_lite import load_events
+        p = tmp_path / "empty.json"
+        p.write_text("", encoding="utf-8")
+        df = load_events(p)
+        assert df.empty

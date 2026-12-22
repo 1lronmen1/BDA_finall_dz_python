@@ -1,233 +1,233 @@
 ﻿source,indicator_type,indicator,rule,severity,cvss,evidence,freq_in_logs,vt_malicious,risk_score,risk_level
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,Long domain name,Medium,,192.168.1.49 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.49 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,Long domain name,Medium,,192.168.1.15 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.15 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,Long domain name,Medium,,192.168.1.45 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.45 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,d1316.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.47 -> d1316.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,Long domain name,Medium,,192.168.1.50 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.50 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net,Long domain name,Medium,,192.168.1.22 -> igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net (A),10,0,1.0,low
-suricata_logs,domain,igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.22 -> igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net (A),10,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,Long domain name,Medium,,192.168.1.21 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.21 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,Long domain name,Medium,,192.168.1.13 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.13 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,Long domain name,Medium,,192.168.1.10 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.10 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,Long domain name,Medium,,192.168.1.33 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.33 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,Long domain name,Medium,,192.168.1.41 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.41 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net,Long domain name,Medium,,192.168.1.20 -> zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.20 -> zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net,Long domain name,Medium,,192.168.1.31 -> p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.31 -> p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,d5646.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.49 -> d5646.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,d1316.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.21 -> d1316.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,d5646.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.34 -> d5646.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net,Long domain name,Medium,,192.168.1.39 -> zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.39 -> zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,Long domain name,Medium,,192.168.1.26 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.26 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net,Long domain name,Medium,,192.168.1.22 -> igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net (A),10,0,1.0,low
-suricata_logs,domain,igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.22 -> igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net (A),10,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,Long domain name,Medium,,192.168.1.17 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.17 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,d4793.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.31 -> d4793.data.exfil.ru (TXT),10,0,1.0,low
-suricata_logs,domain,d5646.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.23 -> d5646.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net,Long domain name,Medium,,192.168.1.43 -> p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.43 -> p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,d5646.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.26 -> d5646.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,Long domain name,Medium,,192.168.1.30 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.30 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net,Long domain name,Medium,,192.168.1.40 -> p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.40 -> p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,Long domain name,Medium,,192.168.1.20 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.20 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,d4793.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.18 -> d4793.data.exfil.ru (TXT),10,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,Long domain name,Medium,,192.168.1.31 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.31 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,d1617.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.12 -> d1617.data.exfil.ru (TXT),8,0,0.8,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,Long domain name,Medium,,192.168.1.21 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.21 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,Long domain name,Medium,,192.168.1.33 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.33 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,Long domain name,Medium,,192.168.1.15 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.15 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,Long domain name,Medium,,192.168.1.29 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.29 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,d4888.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.45 -> d4888.data.exfil.ru (TXT),4,0,0.4,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,Long domain name,Medium,,192.168.1.20 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.20 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,mgtcak8q8qui5cha5f6wscn86bliquyy0nvvrri5llojr.malicious-c2.net,Long domain name,Medium,,192.168.1.20 -> mgtcak8q8qui5cha5f6wscn86bliquyy0nvvrri5llojr.malicious-c2.net (A),4,0,0.4,low
-suricata_logs,domain,mgtcak8q8qui5cha5f6wscn86bliquyy0nvvrri5llojr.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.20 -> mgtcak8q8qui5cha5f6wscn86bliquyy0nvvrri5llojr.malicious-c2.net (A),4,0,0.4,low
-suricata_logs,domain,d1617.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.29 -> d1617.data.exfil.ru (TXT),8,0,0.8,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,Long domain name,Medium,,192.168.1.49 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.49 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,Long domain name,Medium,,192.168.1.35 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.35 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,d1617.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.16 -> d1617.data.exfil.ru (TXT),8,0,0.8,low
-suricata_logs,domain,p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net,Long domain name,Medium,,192.168.1.38 -> p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.38 -> p9o8fuk6owf0ms0ia0hulbp0vr84fxnjpe2vbzv7qlrzcws25vsw3zefh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,d1316.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.41 -> d1316.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,Long domain name,Medium,,192.168.1.13 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.13 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,Long domain name,Medium,,192.168.1.16 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.16 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,Long domain name,Medium,,192.168.1.44 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.44 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,Long domain name,Medium,,192.168.1.41 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.41 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,d4888.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.37 -> d4888.data.exfil.ru (TXT),4,0,0.4,low
-suricata_logs,domain,d4888.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.26 -> d4888.data.exfil.ru (TXT),4,0,0.4,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,Long domain name,Medium,,192.168.1.31 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.31 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,d4793.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.17 -> d4793.data.exfil.ru (TXT),10,0,1.0,low
-suricata_logs,domain,d1617.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.23 -> d1617.data.exfil.ru (TXT),8,0,0.8,low
-suricata_logs,domain,c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net,Long domain name,Medium,,192.168.1.19 -> c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.19 -> c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net,Long domain name,Medium,,192.168.1.34 -> igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net (A),10,0,1.0,low
-suricata_logs,domain,igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.34 -> igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net (A),10,0,1.0,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,Long domain name,Medium,,192.168.1.19 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.19 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,d1316.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.34 -> d1316.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net,Long domain name,Medium,,192.168.1.31 -> 65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.31 -> 65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,Long domain name,Medium,,192.168.1.26 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.26 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,d1617.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.40 -> d1617.data.exfil.ru (TXT),8,0,0.8,low
-suricata_logs,domain,uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net,Long domain name,Medium,,192.168.1.31 -> uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.31 -> uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net,Long domain name,Medium,,192.168.1.17 -> uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.17 -> uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,Long domain name,Medium,,192.168.1.18 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.18 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,d1617.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.13 -> d1617.data.exfil.ru (TXT),8,0,0.8,low
-suricata_logs,domain,65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net,Long domain name,Medium,,192.168.1.42 -> 65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.42 -> 65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,d1316.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.49 -> d1316.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,Long domain name,Medium,,192.168.1.20 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.20 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net,Long domain name,Medium,,192.168.1.22 -> 6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.22 -> 6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,Long domain name,Medium,,192.168.1.19 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.19 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,d4793.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.39 -> d4793.data.exfil.ru (TXT),10,0,1.0,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,Long domain name,Medium,,192.168.1.46 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.46 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,mgtcak8q8qui5cha5f6wscn86bliquyy0nvvrri5llojr.malicious-c2.net,Long domain name,Medium,,192.168.1.35 -> mgtcak8q8qui5cha5f6wscn86bliquyy0nvvrri5llojr.malicious-c2.net (A),4,0,0.4,low
-suricata_logs,domain,mgtcak8q8qui5cha5f6wscn86bliquyy0nvvrri5llojr.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.35 -> mgtcak8q8qui5cha5f6wscn86bliquyy0nvvrri5llojr.malicious-c2.net (A),4,0,0.4,low
-suricata_logs,domain,c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net,Long domain name,Medium,,192.168.1.28 -> c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.28 -> c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,d4793.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.24 -> d4793.data.exfil.ru (TXT),10,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,Long domain name,Medium,,192.168.1.43 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.43 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,Long domain name,Medium,,192.168.1.34 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.34 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net,Long domain name,Medium,,192.168.1.36 -> 65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.36 -> 65nn521n4w9joya0q67m2rr4ceoobq.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,Long domain name,Medium,,192.168.1.12 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.12 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,d5646.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.42 -> d5646.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net,Long domain name,Medium,,192.168.1.16 -> zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.16 -> zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net,Long domain name,Medium,,192.168.1.14 -> c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.14 -> c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,Long domain name,Medium,,192.168.1.29 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.29 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net,Long domain name,Medium,,192.168.1.25 -> uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.25 -> uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,Long domain name,Medium,,192.168.1.28 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.28 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net,Long domain name,Medium,,192.168.1.24 -> igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net (A),10,0,1.0,low
-suricata_logs,domain,igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.24 -> igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net (A),10,0,1.0,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,Long domain name,Medium,,192.168.1.19 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.19 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,Long domain name,Medium,,192.168.1.44 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.44 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,d4793.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.29 -> d4793.data.exfil.ru (TXT),10,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,Long domain name,Medium,,192.168.1.16 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.16 -> n52g2qrif47rnqf76wm7nszdh45vifp.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,Long domain name,Medium,,192.168.1.15 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.15 -> 9a1kr4nrxewnlp18usbjtpto8itqmdd05l2q.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net,Long domain name,Medium,,192.168.1.30 -> c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.30 -> c8amnpip3mwj4r5h1ttzgeakuikv327v413qfna.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,d1316.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.40 -> d1316.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net,Long domain name,Medium,,192.168.1.38 -> 6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.38 -> 6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net,Long domain name,Medium,,192.168.1.38 -> 6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.38 -> 6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,d4793.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.19 -> d4793.data.exfil.ru (TXT),10,0,1.0,low
-suricata_logs,domain,d5646.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.49 -> d5646.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net,Long domain name,Medium,,192.168.1.19 -> cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.19 -> cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,d5646.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.34 -> d5646.data.exfil.ru (TXT),7,0,0.7,low
-suricata_logs,domain,d4793.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.22 -> d4793.data.exfil.ru (TXT),10,0,1.0,low
-suricata_logs,domain,cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net,Long domain name,Medium,,192.168.1.46 -> cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.46 -> cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,Long domain name,Medium,,192.168.1.47 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.47 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,d4793.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.30 -> d4793.data.exfil.ru (TXT),10,0,1.0,low
-suricata_logs,domain,d4888.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.47 -> d4888.data.exfil.ru (TXT),4,0,0.4,low
-suricata_logs,domain,igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net,Long domain name,Medium,,192.168.1.32 -> igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net (A),10,0,1.0,low
-suricata_logs,domain,igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.32 -> igpktk0y03tisc4y2ji7hkhvk94cwy7.malicious-c2.net (A),10,0,1.0,low
-suricata_logs,domain,zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net,Long domain name,Medium,,192.168.1.27 -> zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.27 -> zosho2jjwjuzoffzrtey2f90ufuqvax3gfsul1qg6xh.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net,Long domain name,Medium,,192.168.1.21 -> cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.21 -> cdfu0vm6v2immkedeqkacnwc0j1u4cpnbj0nnb63scjvb4oqqh9h1j9.malicious-c2.net (A),6,0,0.6,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,Long domain name,Medium,,192.168.1.15 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.15 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,d4793.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.12 -> d4793.data.exfil.ru (TXT),10,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,Long domain name,Medium,,192.168.1.50 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.50 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,Long domain name,Medium,,192.168.1.43 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.43 -> 1tz3dfa554kwuwle6oxpum040xir9decxp.malicious-c2.net (A),14,0,1.0,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,Long domain name,Medium,,192.168.1.47 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.47 -> 3xyni8h1forfpuhh3oosiq7flfu1a56phqnsn0q1hod.malicious-c2.net (A),12,0,1.0,low
-suricata_logs,domain,6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net,Long domain name,Medium,,192.168.1.35 -> 6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.35 -> 6wwjwhc8awavgqv4tav5ndvr5e7w5bwi9sq85v9huj4.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,Long domain name,Medium,,192.168.1.39 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.39 -> 35w5ec5cnn1299371z6974x1mkslqyg37qwslf.malicious-c2.net (A),22,0,1.0,low
-suricata_logs,domain,d1617.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.18 -> d1617.data.exfil.ru (TXT),8,0,0.8,low
-suricata_logs,domain,uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net,Long domain name,Medium,,192.168.1.43 -> uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.43 -> uy9yzzkr0o72g7jg54wgf1oorqfw85i.malicious-c2.net (A),8,0,0.8,low
-suricata_logs,domain,d1617.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.12 -> d1617.data.exfil.ru (TXT),8,0,0.8,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,Long domain name,Medium,,192.168.1.30 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.30 -> uaiaggbykihtxbenjrwgeel1fy0qn2e1.malicious-c2.net (A),18,0,1.0,low
-suricata_logs,domain,d1316.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.10 -> d1316.data.exfil.ru (TXT),7,0,0.7,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,Long domain name,Medium,,192.168.1.48 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.48 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,Long domain name,Medium,,192.168.1.18 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.18 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,Long domain name,Medium,,192.168.1.24 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.24 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,Long domain name,Medium,,192.168.1.27 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.27 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net,Long domain name,Medium,,192.168.1.29 -> culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.29 -> culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,d2712.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.41 -> d2712.data.exfil.ru (TXT),3,0,0.3,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,Long domain name,Medium,,192.168.1.29 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.29 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net,Long domain name,Medium,,192.168.1.21 -> sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.21 -> sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,Long domain name,Medium,,192.168.1.33 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.33 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,Long domain name,Medium,,192.168.1.13 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.13 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,d1135.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.48 -> d1135.data.exfil.ru (TXT),8,0,0.8,low
+suricata_logs,domain,d4124.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.10 -> d4124.data.exfil.ru (TXT),9,0,0.9,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,Long domain name,Medium,,192.168.1.23 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.23 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net,Long domain name,Medium,,192.168.1.15 -> l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.15 -> l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,Long domain name,Medium,,192.168.1.40 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.40 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,Long domain name,Medium,,192.168.1.18 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.18 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,Long domain name,Medium,,192.168.1.37 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.37 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net,Long domain name,Medium,,192.168.1.15 -> l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.15 -> l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,Long domain name,Medium,,192.168.1.15 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.15 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,d1135.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.37 -> d1135.data.exfil.ru (TXT),8,0,0.8,low
+suricata_logs,domain,d2712.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.17 -> d2712.data.exfil.ru (TXT),3,0,0.3,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,Long domain name,Medium,,192.168.1.23 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.23 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,Long domain name,Medium,,192.168.1.24 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.24 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,Long domain name,Medium,,192.168.1.21 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.21 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,Long domain name,Medium,,192.168.1.11 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.11 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,Long domain name,Medium,,192.168.1.24 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.24 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,d4124.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.22 -> d4124.data.exfil.ru (TXT),9,0,0.9,low
+suricata_logs,domain,hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net,Long domain name,Medium,,192.168.1.25 -> hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.25 -> hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net,Long domain name,Medium,,192.168.1.18 -> 97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.18 -> 97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net,Long domain name,Medium,,192.168.1.41 -> ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net (A),10,0,1.0,low
+suricata_logs,domain,ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.41 -> ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net (A),10,0,1.0,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,Long domain name,Medium,,192.168.1.10 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.10 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,d4124.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.28 -> d4124.data.exfil.ru (TXT),9,0,0.9,low
+suricata_logs,domain,d4124.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.29 -> d4124.data.exfil.ru (TXT),9,0,0.9,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,Long domain name,Medium,,192.168.1.42 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.42 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net,Long domain name,Medium,,192.168.1.13 -> hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.13 -> hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,Long domain name,Medium,,192.168.1.17 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.17 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net,Long domain name,Medium,,192.168.1.27 -> ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net (A),10,0,1.0,low
+suricata_logs,domain,ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.27 -> ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net (A),10,0,1.0,low
+suricata_logs,domain,ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net,Long domain name,Medium,,192.168.1.40 -> ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net (A),10,0,1.0,low
+suricata_logs,domain,ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.40 -> ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net (A),10,0,1.0,low
+suricata_logs,domain,d4124.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.36 -> d4124.data.exfil.ru (TXT),9,0,0.9,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,Long domain name,Medium,,192.168.1.17 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.17 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,Long domain name,Medium,,192.168.1.33 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.33 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,Long domain name,Medium,,192.168.1.25 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.25 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,Long domain name,Medium,,192.168.1.43 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.43 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,Long domain name,Medium,,192.168.1.50 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.50 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,d1135.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.27 -> d1135.data.exfil.ru (TXT),8,0,0.8,low
+suricata_logs,domain,d3860.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.35 -> d3860.data.exfil.ru (TXT),2,0,0.2,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,Long domain name,Medium,,192.168.1.16 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.16 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,Long domain name,Medium,,192.168.1.12 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.12 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,Long domain name,Medium,,192.168.1.34 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.34 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net,Long domain name,Medium,,192.168.1.28 -> ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net (A),10,0,1.0,low
+suricata_logs,domain,ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.28 -> ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net (A),10,0,1.0,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,Long domain name,Medium,,192.168.1.40 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.40 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,Long domain name,Medium,,192.168.1.25 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.25 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,d4124.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.47 -> d4124.data.exfil.ru (TXT),9,0,0.9,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,Long domain name,Medium,,192.168.1.50 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.50 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,Long domain name,Medium,,192.168.1.24 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.24 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,d1135.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.31 -> d1135.data.exfil.ru (TXT),8,0,0.8,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,Long domain name,Medium,,192.168.1.10 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.10 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,Long domain name,Medium,,192.168.1.20 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.20 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,Long domain name,Medium,,192.168.1.13 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.13 -> fdtoux92mfxri7b3n844s4hf2zvuy1z6d3.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net,Long domain name,Medium,,192.168.1.21 -> ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net (A),10,0,1.0,low
+suricata_logs,domain,ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.21 -> ckb1pzjf1i8eq149m99ci843fo6253esn.malicious-c2.net (A),10,0,1.0,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,Long domain name,Medium,,192.168.1.10 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.10 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,Long domain name,Medium,,192.168.1.12 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.12 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,d4124.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.17 -> d4124.data.exfil.ru (TXT),9,0,0.9,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,Long domain name,Medium,,192.168.1.21 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.21 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net,Long domain name,Medium,,192.168.1.29 -> sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.29 -> sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,Long domain name,Medium,,192.168.1.30 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.30 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,Long domain name,Medium,,192.168.1.30 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.30 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,d4124.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.25 -> d4124.data.exfil.ru (TXT),9,0,0.9,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,Long domain name,Medium,,192.168.1.35 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.35 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,Long domain name,Medium,,192.168.1.42 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.42 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,Long domain name,Medium,,192.168.1.43 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.43 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,d2060.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.10 -> d2060.data.exfil.ru (TXT),2,0,0.2,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,Long domain name,Medium,,192.168.1.29 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.29 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,d2712.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.26 -> d2712.data.exfil.ru (TXT),3,0,0.3,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,Long domain name,Medium,,192.168.1.29 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.29 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,d1135.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.50 -> d1135.data.exfil.ru (TXT),8,0,0.8,low
+suricata_logs,domain,culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net,Long domain name,Medium,,192.168.1.50 -> culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.50 -> culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,Long domain name,Medium,,192.168.1.42 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.42 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net,Long domain name,Medium,,192.168.1.20 -> hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.20 -> hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net,Long domain name,Medium,,192.168.1.30 -> culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.30 -> culrxel20uxpebeefh831lwwss1ume39j1etamn9173pt.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,d3860.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.44 -> d3860.data.exfil.ru (TXT),2,0,0.2,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,Long domain name,Medium,,192.168.1.23 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.23 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,Long domain name,Medium,,192.168.1.50 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.50 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,Long domain name,Medium,,192.168.1.42 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.42 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,Long domain name,Medium,,192.168.1.48 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.48 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,Long domain name,Medium,,192.168.1.46 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.46 -> 9oie8st1dgc1e48f65pe4awuh9tycnt9mq.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net,Long domain name,Medium,,192.168.1.36 -> hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.36 -> hh61muutm7pafkdmr3l0uyrgcvni1ibh13uio1.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,Long domain name,Medium,,192.168.1.37 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.37 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,d1135.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.23 -> d1135.data.exfil.ru (TXT),8,0,0.8,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,Long domain name,Medium,,192.168.1.30 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.30 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,d1135.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.32 -> d1135.data.exfil.ru (TXT),8,0,0.8,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,Long domain name,Medium,,192.168.1.35 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.35 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,d2060.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.38 -> d2060.data.exfil.ru (TXT),2,0,0.2,low
+suricata_logs,domain,l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net,Long domain name,Medium,,192.168.1.10 -> l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.10 -> l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net,Long domain name,Medium,,192.168.1.29 -> 97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.29 -> 97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,d1135.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.24 -> d1135.data.exfil.ru (TXT),8,0,0.8,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,Long domain name,Medium,,192.168.1.48 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.48 -> aebwr1bfa642zj3vybomkh9z3quwmudajh5ub9vehl3rpz3ol32atfqd.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net,Long domain name,Medium,,192.168.1.16 -> sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.16 -> sf045npcqtnzsnif03yz9h08dwuu4k.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,Long domain name,Medium,,192.168.1.24 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.24 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,d4124.data.exfil.ru,Suspicious TLD,Medium,,192.168.1.40 -> d4124.data.exfil.ru (TXT),9,0,0.9,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,Long domain name,Medium,,192.168.1.43 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.43 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,Long domain name,Medium,,192.168.1.20 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.20 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,Long domain name,Medium,,192.168.1.10 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.10 -> lvtz4pv5nc9u0wpkd1uajzuwl6tvxg16ssvxlzmn71oevryy1i2ere2rj.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,Long domain name,Medium,,192.168.1.19 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.19 -> rls0uu61hbn6gb40c389y3st02tc54ac3x17h6ynmycl08y.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net,Long domain name,Medium,,192.168.1.44 -> l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.44 -> l6arj3qqmu6fe7fruteifszsq58f9dq.malicious-c2.net (A),8,0,0.8,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,Long domain name,Medium,,192.168.1.18 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.18 -> 0aw6x15yneshv5oh4dudw4tdac4adcaz7zy4ewo6hkvqqtl0j.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,Long domain name,Medium,,192.168.1.28 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.28 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,Long domain name,Medium,,192.168.1.38 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.38 -> xt9vq9lr02g1ndmoys21x231vdws9ui.malicious-c2.net (A),14,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,Long domain name,Medium,,192.168.1.36 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.36 -> 0tcpifjja3hfxigvrfa5ejp8kya84iem6kr3gdcpbrv8qrdme3qn7.malicious-c2.net (A),20,0,1.0,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,Long domain name,Medium,,192.168.1.11 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.11 -> ijyv3scnos2t0xwzxjsxk7ejl62en6mgieb.malicious-c2.net (A),12,0,1.0,low
+suricata_logs,domain,97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net,Long domain name,Medium,,192.168.1.18 -> 97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net (A),6,0,0.6,low
+suricata_logs,domain,97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net,High-entropy label (DGA),High,,192.168.1.18 -> 97qbw5mub70cw3rytmuvw576d8vp27h1fg1p5ed9o9oo89jlklo2.malicious-c2.net (A),6,0,0.6,low
 suricata_logs,domain,beacon.evil-domain.com,Frequent queries to rare domain,High,,"src=192.168.1.42, count=12, unique_src=1",1,0,0.1,low
-suricata_logs,ip,192.168.1.38,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,1,0,0.1,low
-suricata_logs,ip,192.168.1.46,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,2,0,0.2,low
-suricata_logs,ip,192.168.1.23,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,2,0,0.2,low
-suricata_logs,ip,192.168.1.34,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,2,0,0.2,low
-suricata_logs,ip,192.168.1.12,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,1,0,0.1,low
-suricata_logs,ip,192.168.1.30,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,1,0,0.1,low
-suricata_logs,ip,192.168.1.31,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,1,0,0.1,low
-suricata_logs,ip,192.168.1.33,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,1,0,0.1,low
-suricata_logs,ip,192.168.1.25,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,1,0,0.1,low
-suricata_logs,ip,192.168.1.36,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,1,0,0.1,low
-suricata_logs,ip,192.168.1.28,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,2,0,0.2,low
-suricata_logs,ip,192.168.1.10,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,2,0,0.2,low
-suricata_logs,ip,192.168.1.46,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,2,0,0.2,low
-suricata_logs,ip,192.168.1.34,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,2,0,0.2,low
-suricata_logs,ip,192.168.1.13,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,1,0,0.1,low
-suricata_logs,ip,192.168.1.22,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,1,0,0.1,low
-suricata_logs,ip,192.168.1.28,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,2,0,0.2,low
-suricata_logs,ip,192.168.1.24,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,1,0,0.1,low
-suricata_logs,ip,192.168.1.14,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,2,0,0.2,low
-suricata_logs,ip,192.168.1.26,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,1,0,0.1,low
-suricata_logs,ip,192.168.1.10,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,2,0,0.2,low
-suricata_logs,ip,192.168.1.21,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,1,0,0.1,low
-suricata_logs,ip,192.168.1.39,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,,alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection,1,0,0.1,low
-suricata_logs,ip,192.168.1.43,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,1,0,0.1,low
-suricata_logs,ip,192.168.1.23,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,2,0,0.2,low
-suricata_logs,ip,192.168.1.20,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,,alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection,2,0,0.2,low
-suricata_logs,ip,192.168.1.32,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,1,0,0.1,low
-suricata_logs,ip,192.168.1.20,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,2,0,0.2,low
-suricata_logs,ip,192.168.1.14,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,2,0,0.2,low
-suricata_logs,ip,192.168.1.19,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,1,0,0.1,low
+suricata_logs,ip,192.168.1.50,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,1,0,0.1,low
+suricata_logs,ip,192.168.1.37,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,1,0,0.1,low
+suricata_logs,ip,192.168.1.48,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,,alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection,1,0,0.1,low
+suricata_logs,ip,192.168.1.45,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,1,0,0.1,low
+suricata_logs,ip,192.168.1.21,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,1,0,0.1,low
+suricata_logs,ip,192.168.1.28,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,3,0,0.3,low
+suricata_logs,ip,192.168.1.20,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,1,0,0.1,low
+suricata_logs,ip,192.168.1.47,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,1,0,0.1,low
+suricata_logs,ip,192.168.1.39,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,,alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection,3,0,0.3,low
+suricata_logs,ip,192.168.1.40,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,1,0,0.1,low
+suricata_logs,ip,192.168.1.12,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,2,0,0.2,low
+suricata_logs,ip,192.168.1.26,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,1,0,0.1,low
+suricata_logs,ip,192.168.1.41,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,1,0,0.1,low
+suricata_logs,ip,192.168.1.12,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,2,0,0.2,low
+suricata_logs,ip,192.168.1.13,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,1,0,0.1,low
+suricata_logs,ip,192.168.1.14,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,1,0,0.1,low
+suricata_logs,ip,192.168.1.10,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,1,0,0.1,low
+suricata_logs,ip,192.168.1.16,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,1,0,0.1,low
+suricata_logs,ip,192.168.1.32,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,1,0,0.1,low
+suricata_logs,ip,192.168.1.39,NETBIOS DCERPC NCACN-IP-TCP interfaces BO,Medium,,alert: NETBIOS DCERPC NCACN-IP-TCP interfaces BO,3,0,0.3,low
+suricata_logs,ip,192.168.1.25,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,1,0,0.1,low
+suricata_logs,ip,192.168.1.42,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,1,0,0.1,low
+suricata_logs,ip,192.168.1.24,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,1,0,0.1,low
+suricata_logs,ip,192.168.1.29,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,,alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection,1,0,0.1,low
+suricata_logs,ip,192.168.1.33,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,1,0,0.1,low
+suricata_logs,ip,192.168.1.18,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,1,0,0.1,low
+suricata_logs,ip,192.168.1.28,INDICATOR-COMPROMISE Suspicious inbound to MySQL,Medium,,alert: INDICATOR-COMPROMISE Suspicious inbound to MySQL,3,0,0.3,low
+suricata_logs,ip,192.168.1.19,MALWARE-CNC Win.Trojan.Jadtre outbound connection,High,,alert: MALWARE-CNC Win.Trojan.Jadtre outbound connection,1,0,0.1,low
+suricata_logs,ip,192.168.1.28,ET POLICY Suspicious User-Agent,Low,,alert: ET POLICY Suspicious User-Agent,3,0,0.3,low
+suricata_logs,ip,192.168.1.39,EXPLOIT Remote Windows Win32k elevation attempt,High,,alert: EXPLOIT Remote Windows Win32k elevation attempt,3,0,0.3,low
 vulners,software,openssl:1.0.1@WIN-SRV-01,CVE-2014-0160,High,7.5,OpenSSL Heartbleed: memory disclosure in TLS heartbeat,0,0,5.25,medium
 vulners,software,openssl:1.0.1@WIN-SRV-01,CVE-2014-0224,Medium,6.8,OpenSSL SSL/TLS MITM vulnerability,0,0,4.76,medium
 vulners,software,openssl:1.0.1@WIN-SRV-01,CVE-2014-3571,Medium,5.0,OpenSSL DTLS invalid fragment DoS,0,0,3.5,low

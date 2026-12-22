@@ -341,10 +341,51 @@ def generate_software_inventory(path: Path) -> None:
 # ЭТАП 2. ЗАГРУЗКА И АНАЛИЗ ЛОГОВ
 # ==========================================================
 def load_events(path: Path) -> pd.DataFrame:
-    """Загружает JSON-лог и разворачивает его в DataFrame."""
-    raw = json.loads(path.read_text(encoding="utf-8"))
-    records = [item.get("result", item) for item in raw]
-    return pd.json_normalize(records)
+    """Загружает лог в DataFrame.
+
+    Поддерживаются два формата:
+      • JSON-массив объектов — как в нашем синтетическом логе;
+      • JSON Lines (по одному JSON-объекту на строку) — стандартный
+        формат Suricata ``eve.json`` / ``eve.jsonl``.
+
+    В обоих случаях объекты могут быть как «плоскими», так и
+    обёрнутыми в поле ``result`` (формат Splunk BOTS). Битая строка в
+    JSONL-файле пропускается с предупреждением — не роняет анализ.
+    """
+    text = path.read_text(encoding="utf-8-sig").strip()
+    if not text:
+        return pd.DataFrame()
+
+    records: list[dict] = []
+
+    if text.lstrip().startswith("["):
+        # JSON-массив
+        try:
+            raw = json.loads(text)
+        except json.JSONDecodeError as e:
+            logger.warning("Не удалось разобрать JSON-массив: %s", e)
+            return pd.DataFrame()
+        for item in raw:
+            if isinstance(item, dict):
+                records.append(item.get("result", item))
+    else:
+        # JSON Lines — по одному объекту на строку.
+        for line_no, line in enumerate(text.splitlines(), 1):
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError as e:
+                logger.warning(
+                    "Строка %d пропущена (не JSON): %s",
+                    line_no, e,
+                )
+                continue
+            if isinstance(obj, dict):
+                records.append(obj.get("result", obj))
+
+    return pd.json_normalize(records) if records else pd.DataFrame()
 
 
 def analyze_logs(

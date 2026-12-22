@@ -50,6 +50,7 @@ from rules import (
     classify_risk_level,
     get_risk_thresholds,
     get_risk_weights,
+    get_rules,
     response_action_for_level,
 )
 
@@ -346,11 +347,14 @@ def export_reports_hard(
 # БЛОК Б. LOGGING + ARGPARSE
 # ==========================================================
 def setup_logging(level: str, log_file: Path) -> logging.Logger:
-    """Настраивает logging: файл + консоль (WARNING+)."""
+    """Настраивает logging: файл + консоль (WARNING+).
+
+    FileHandler и StreamHandler подключаются не только к
+    ``threat_monitor_hard``, но и к ``siem_soar_lite``, ``reactions`` и
+    ``notifier`` — чтобы сообщения из этих модулей тоже попадали в
+    журнал (а не только в stderr).
+    """
     log_file.parent.mkdir(parents=True, exist_ok=True)
-    lg = logging.getLogger("threat_monitor_hard")
-    lg.setLevel(getattr(logging, level))
-    lg.handlers.clear()
 
     fmt = logging.Formatter(
         "%(asctime)s [%(levelname)s] %(name)s: %(message)s",
@@ -359,13 +363,25 @@ def setup_logging(level: str, log_file: Path) -> logging.Logger:
     fh = logging.FileHandler(log_file, encoding="utf-8")
     fh.setLevel(getattr(logging, level))
     fh.setFormatter(fmt)
-    lg.addHandler(fh)
 
     ch = logging.StreamHandler(sys.stderr)
     ch.setLevel(logging.WARNING)
     ch.setFormatter(fmt)
-    lg.addHandler(ch)
-    return lg
+
+    for name in (
+        "threat_monitor_hard",
+        "siem_soar_lite",
+        "reactions",
+        "notifier",
+    ):
+        lg = logging.getLogger(name)
+        lg.setLevel(getattr(logging, level))
+        lg.handlers.clear()
+        lg.addHandler(fh)
+        lg.addHandler(ch)
+        lg.propagate = False
+
+    return logging.getLogger("threat_monitor_hard")
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
@@ -397,7 +413,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
                    choices=["DEBUG", "INFO", "WARNING", "ERROR"],
                    help="Уровень логирования.")
     p.add_argument("--log-file", type=Path,
-                   default=BASE / "threat_monitor.log",
+                   default=BASE / "siem_soar.log",
                    help="Файл журнала.")
     p.add_argument("--run", action="store_true",
                    help="CLI-режим: выполнить конвейер и выйти.")
@@ -415,51 +431,73 @@ def run_pipeline_hard(
     use_notifier: bool = True,
     report_formats: list[str] | None = None,
 ) -> int:
-    """Конвейер: логи → API → корреляция → реагирование → отчёты."""
+    """Конвейер: логи → API → корреляция → реагирование → отчёты.
+
+    Устойчив к сбоям: при отсутствии или повреждении файла логов
+    продолжает анализ с доступными источниками (Vulners по инвентарю
+    ПО; VirusTotal — если найдены индикаторы). Возвращает 0, потому
+    что даже при пустых источниках скрипт корректно формирует
+    «пустые» отчёты и графики-заглушки.
+    """
     if report_formats is None:
         report_formats = ["json", "csv"]
 
+    # --- 1. Логи: ошибки не фатальны (блок Б: не завершаемся аварийно) ---
+    df = pd.DataFrame()
     if not log_path.exists():
-        logger.error("Файл логов не найден: %s", log_path)
-        print(f"{C.RED}[!] Файл логов не найден: "
-              f"{log_path}{C.RESET}")
-        return 1
+        logger.warning(
+            "Файл логов не найден: %s — продолжаем с API-источниками",
+            log_path,
+        )
+        print(f"{C.YEL}[!] Файл логов не найден: {log_path} — "
+              f"продолжаем с API-источниками{C.RESET}")
+    else:
+        try:
+            df = load_events(log_path)
+        except Exception as e:  # noqa: BLE001
+            logger.warning(
+                "Не удалось загрузить логи (%s) — "
+                "продолжаем с API-источниками", e,
+            )
+            print(f"{C.YEL}[!] Не удалось загрузить логи: {e} — "
+                  f"продолжаем с API-источниками{C.RESET}")
+            df = pd.DataFrame()
 
-    try:
-        df = load_events(log_path)
-    except Exception as e:
-        logger.error("Не удалось загрузить логи: %s", e)
-        print(f"{C.RED}[!] Не удалось загрузить логи: "
-              f"{e}{C.RESET}")
-        return 1
-
-    log_threats = analyze_logs(df)
+    # --- 2. Анализ логов с правилами из config (блок Б: правила снаружи) ---
+    rules = get_rules(config)
+    log_threats = analyze_logs(df, rules=rules)
     logger.info("Угроз по логам: %d", len(log_threats))
 
+    # --- 3. API ---
     inventory: list[dict] = []
     if inv_path.exists():
         try:
             inventory = json.loads(
                 inv_path.read_text(encoding="utf-8"))
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             logger.warning("Не удалось загрузить инвентарь: %s", e)
+            inventory = []
 
     try:
-        api_threats = analyze_api(log_threats, inventory,
-                                  config, env)
-    except Exception as e:
+        api_threats = analyze_api(
+            log_threats, inventory, config, env, rules=rules,
+        )
+    except Exception as e:  # noqa: BLE001
         logger.error("Ошибка API: %s", e)
         print(f"{C.YEL}[!] Ошибка API: {e} — "
               f"продолжаем только с логами{C.RESET}")
         api_threats = pd.DataFrame(columns=THREAT_COLUMNS)
     logger.info("Угроз по API: %d", len(api_threats))
 
+    # --- 4. Корреляция ---
     threats = correlate_threats(log_threats, api_threats, config)
     logger.info("Всего угроз: %d", len(threats))
 
+    # --- 5. Реагирование ---
     notifier = Notifier(config, env) if use_notifier else None
     actions = respond_by_risk(threats, config, notifier)
 
+    # --- 6. Отчёты и графики ---
     export_reports_hard(threats, actions, config, report_formats)
     plot_cvss_distribution(threats)
     plot_risk_distribution(threats)
@@ -467,7 +505,6 @@ def run_pipeline_hard(
     print(f"\n{C.GRN}{C.BOLD}[OK]{C.RESET} "
           f"Артефакты в: {OUT}")
     return 0
-
 
 def run_cli(args: argparse.Namespace) -> int:
     """CLI-режим (argparse)."""
@@ -583,10 +620,16 @@ def main() -> int:
     ensure_dirs()
     setup_logging(args.log_level, args.log_file)
 
+    logger.info("=== siem_soar_hard: start ===")
+    logger.info("Аргументы: %s", vars(args))
+
     if args.run:
-        return run_cli(args)
+        rc = run_cli(args)
+        logger.info("=== siem_soar_hard: done, rc=%d ===", rc)
+        return rc
 
     main_menu_hard()
+    logger.info("=== siem_soar_hard: exit from menu ===")
     return 0
 
 
